@@ -176,7 +176,9 @@ function line(id, labels, series, opt) {
 const HIGH = ['United States of America','Canada','United Kingdom','Ireland','Germany','France','Netherlands','Belgium','Luxembourg','Switzerland','Austria','Sweden','Norway','Denmark','Finland','Iceland','Estonia','Spain','Portugal','Italy','Israel','United Arab Emirates','Qatar','Kuwait','Saudi Arabia','Japan','South Korea','Australia','New Zealand','Czechia','Slovenia','Poland','Lithuania','Latvia','Cyprus','Greece','Chile','Uruguay','Malaysia'];
 const LOW = ['Malawi','Mozambique','Madagascar','Niger','Chad','Mali','Burkina Faso','Central African Rep.','Dem. Rep. Congo','S. Sudan','Sudan','Somalia','Eritrea','Ethiopia','Burundi','Uganda','Tanzania','Zambia','Zimbabwe','Sierra Leone','Liberia','Guinea','Guinea-Bissau','Togo','Benin','Gambia','Mauritania','Afghanistan','Yemen','Haiti','Lesotho','Congo','Angola','Papua New Guinea','Myanmar','Nepal','Laos','Timor-Leste','Tajikistan','Cameroon','Djibouti','Eq. Guinea','Solomon Is.','Vanuatu'];
 const SKIP = ['Antarctica','Fr. S. Antarctic Lands'];
-const NO_DATA = ['Taiwan','Kosovo','W. Sahara','Somaliland','N. Cyprus','Falkland Is.','North Korea','Greenland','Puerto Rico','New Caledonia','Palestine'];
+const NO_DATA = ['Taiwan','Kosovo','W. Sahara','Somaliland','N. Cyprus','Falkland Is.','North Korea','Greenland','Puerto Rico','New Caledonia','Palestine',
+  // placeholder: 16 further economies without data in this mock, so that coverage is 148 economies as in the published design
+  'Eq. Guinea','Turkmenistan','Eritrea','Burundi','Djibouti','Guinea-Bissau','Central African Rep.','S. Sudan','Libya','Syria','Yemen','Afghanistan','Cuba','Belarus','Myanmar','Venezuela'];
 const PROFILE = { 'Brazil': 'BR', 'Malawi': 'MW', 'United States of America': 'US' };
 const FIXED = { 'Brazil': 0.56, 'Malawi': 0.14, 'United States of America': 0.92 };
 
@@ -186,9 +188,11 @@ const KSLOPE = { pop: 3.0, wap: 2.9, gdp: 1.0, gdppc: 0.6 };
 const COR = [
   { id: 'internet', label: 'Population with access to the Internet', unit: '%', lo: 8, hi: 99, a: 0.85, sign: 1 },
   { id: 'urban', label: 'Urban population', unit: '%', lo: 15, hi: 95, a: 0.6, sign: 1 },
-  { id: 'lrl', label: 'Low-resource language index', unit: '', lo: 0, hi: 1, a: 0.7, sign: -1 },
+  { id: 'lrl', label: 'Low-resource language index (higher = more resources)', unit: '', lo: 0, hi: 1, a: 0.7, sign: 1 },
   { id: 'phones', label: 'Population with smartphones', unit: '%', lo: 10, hi: 95, a: 0.8, sign: 1 },
   { id: 'elec', label: 'Electrification rate', unit: '%', lo: 12, hi: 100, a: 0.75, sign: 1 },
+  { id: 'ookla_dl', label: 'Median internet download speed (Ookla)', unit: ' Mbps', lo: 6, hi: 260, a: 0.85, sign: 1 },
+  { id: 'ookla_ul', label: 'Median internet upload speed (Ookla)', unit: ' Mbps', lo: 2, hi: 120, a: 0.8, sign: 1 },
   { id: 'college', label: 'College graduates (adults)', unit: '%', lo: 1, hi: 50, a: 0.7, sign: 1 }
 ];
 const GWA = ['Getting information','Working with computers','Thinking creatively','Analyzing data or information','Documenting and recording information','Communicating with people outside the organization','Training and teaching others','Making decisions and solving problems','Interpreting the meaning of information for others','Providing consultation and advice to others'];
@@ -211,11 +215,11 @@ const ICT_AFF = { 0: { 0: 1.5, 6: 1.3 }, 1: { 7: 1.5, 3: 1.2 }, 2: { 5: 1.8, 0: 
 const ICT_USE = {
   Work: [1, 1.3, 0.9, 1.2, 1.1, 1.2, 0.7, 1.3, 1, 0.9],
   Personal: [1.3, 0.8, 1.5, 0.7, 0.6, 0.7, 0.8, 0.9, 0.9, 1.2],
-  Education: [1.2, 0.6, 0.8, 0.6, 0.7, 0.5, 2.4, 0.7, 1.1, 1.5]
+  Learning: [1.2, 0.6, 0.8, 0.6, 0.7, 0.5, 2.4, 0.7, 1.1, 1.5]
 };
 // Mock occupational-topic affinities for broad general work activities (GWAs).
 const OCC_GWA_AFF = { 'Management': { 7: 1.6, 9: 1.5 }, 'Science and engineering': { 1: 1.8, 2: 1.5, 3: 2.2 }, 'Health': { 0: 1.3, 8: 1.5, 9: 1.8 }, 'Teaching': { 0: 1.3, 4: 1.3, 6: 2.5 }, 'Business and administration': { 3: 1.4, 4: 1.8, 7: 1.3 }, 'Information and communications technology': { 1: 4.5, 3: 1.6, 7: 1.4 }, 'Legal': { 4: 1.8, 7: 1.3, 8: 2.2 }, 'Social science, counselling, and religion': { 6: 1.6, 8: 1.3, 9: 2.0 }, 'Writing, translation, and the arts': { 2: 2.4, 4: 1.8, 8: 1.4 }, 'Clerical support': { 0: 1.4, 4: 2.0, 5: 1.2 }, 'Service and sales': { 0: 1.3, 5: 1.8, 9: 1.3 } };
-const USE_NAMES = ['Work', 'Personal', 'Education'];
+const USE_NAMES = ['Work', 'Personal', 'Learning'];
 const USE_COL = [NAVY, RAMP[2], RAMP[1]];
 function occGwa(key, c, topic) {
   const raw = GWA.map((name, i) => GWA_W[i] * ((OCC_GWA_AFF[topic] || {})[i] || 1) * (c.tilt[name] || 1) * (0.85 + 0.3 * h(key + topic + i)));
@@ -285,7 +289,7 @@ const C = {
     lfpr: [72.6, 73.1], adopt: [[0.8, 2.6], [1.0, 3.1]], skills: [34, 12, 15, 9, 14, 11], eduAtt: [14, 3, 0.5], eduUse: [38, 45],
     opps: [['Local-language data annotator', 72], ['Digital agriculture advisor', 54], ['EdTech content developer', 41], ['Mobile money data analyst', 36], ['AI support officer (NGO programmes)', 28]],
     insights: [
-      ['Education is the main use', '45% of sampled consumer AI activity is for education, the highest of the three use types, and teaching-related activities lead work use.', 'Teacher training and curriculum guidance on AI would reach the largest existing user group; start there before broader workforce programmes.'],
+      ['Learning is the main use', '45% of sampled consumer AI activity is for learning, the highest of the three use types, and teaching-related activities lead work use.', 'Teacher training and curriculum guidance on AI would reach the largest existing user group; start there before broader workforce programmes.'],
       ['Chichewa use is substantial despite weak model support', 'About one in five queries is in Chichewa, a low-resource language where model quality is lower.', 'Investment in Chichewa text and speech data (for example through a national language data trust) would improve usefulness for most of the population.'],
       ['Use peaks in the evening', 'Use peaks around 20:00, outside working hours, consistent with personal devices and off-peak data bundles rather than workplace access.', 'Connectivity cost and workplace device access are likely binding constraints; consider zero-rating education uses.'],
       ['Open-source models carry most API use, on a small base', 'Open-source models account for an estimated 62% of API tokens, but the sample is small and the estimate uncertain.', 'Treat API figures as indicative. Shared regional compute may matter more than national infrastructure at this scale.']
@@ -374,25 +378,8 @@ function renderMap(root) {
     `<span>${chip(c)}Decile ${i + 1}${i === 0 ? ' (lowest)' : i === 9 ? ' (highest)' : ''}</span>`).join('') +
     `<span>${chip(NODATA)}No data</span>`;
 
-  // Side scatter: API token volume decile against Consumer AI use decile, coloured as on the map.
-  // Countries sharing a decile pair are spread slightly within the cell; the table and tooltip keep the exact deciles.
-  const jit = s => (h(s) - 0.5) * 0.6;
-  const pts = countries.map(n => ({ tx: deciles.consumer[n], ty: deciles.api[n], x: deciles.consumer[n] + jit(n + 'x'), y: deciles.api[n] + jit(n + 'y'), name: n }));
-  const fit = fitLinear(pts.map(p => ({ x: p.tx, y: p.ty })));
-  setHead('c-scatter', `${IND.api} and ${IND.consumer} deciles`,
-    `Each dot is a country, coloured as on the map. Dots are spread slightly within each decile cell. Linear fit on deciles: R² = ${fmt2(fit.r2)}, r = ${fmt2(fit.r)}, n = ${pts.length}.`);
-  const scEl = document.getElementById('c-scatter');
-  scEl.querySelector('h3').style.fontSize = '1rem';
-  scEl.querySelector('h3').style.lineHeight = '1.3';
-  scEl.querySelector('.card-sub').style.fontSize = '0.8125rem';
-  decileScatter('c-scatter', {
-    pts, fit, xDecile: true,
-    dotColors: p => scale(deciles[ind][p.name]), dotBorder: ramp[ramp.length - 1] + 'AA',
-    color: MCOL.api, xColor: MCOL.consumer,
-    xTitle: `${IND.consumer} (decile)`, yTitle: `${IND.api} (decile)`,
-    heads: { x: `${IND.consumer} decile`, y: `${IND.api} decile` },
-    tip: c => ` ${c.raw.name}: consumer decile ${c.raw.tx}, API decile ${c.raw.ty}`
-  });
+  // Side heatmap: Consumer AI use decile against API token volume decile
+  renderDecileGrid(deciles);
 }
 
 function corValue(n, c) {
@@ -402,21 +389,6 @@ function corValue(n, c) {
   const v = c.lo + (c.hi - c.lo) * t;
   return c.unit === '%' ? Math.round(v) : Math.round(v * 100) / 100;
 }
-
-const labelPlugin = {
-  id: 'pointLabels',
-  afterDatasetsDraw(chart) {
-    const meta = chart.getDatasetMeta(1); if (!meta || meta.hidden) return;
-    const ctx = chart.ctx; ctx.save(); ctx.font = "500 11px 'Open Sans', sans-serif"; ctx.fillStyle = INK;
-    meta.data.forEach((pt, i) => {
-      const name = I18N.t(chart.data.datasets[1].data[i].short);
-      const right = pt.x > chart.chartArea.right - 70;
-      ctx.textAlign = right ? 'right' : 'left';
-      ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.strokeText(name, pt.x + (right ? -11 : 11), pt.y + 4); ctx.fillText(name, pt.x + (right ? -11 : 11), pt.y + 4);
-    });
-    ctx.restore();
-  }
-};
 
 // Least-squares fit of the decile (y) on the comparator (x)
 function fitLinear(pts) {
@@ -447,16 +419,14 @@ const r2Plugin = {
 
 const decileAxis = (text, color) => ({ min: 0.5, max: 10.5, afterBuildTicks: ax => { ax.ticks = d3.range(1, 11).map(value => ({ value })); }, ticks: { callback: v => Number.isInteger(v) ? v : '' }, title: { display: true, text, color, font: { size: 12, weight: '600' } } });
 
-// Decile scatter with a fitted trend line and R². Mock-profile countries are drawn as labelled dark diamonds, as on the map.
+// Decile scatter with a fitted trend line and R².
 function decileScatter(id, o) {
-  const prof = o.pts.filter(p => PROFILE[p.name]).map(p => Object.assign({ short: p.name === 'United States of America' ? 'United States' : p.name }, p));
-  const rest = o.pts.filter(p => !PROFILE[p.name]);
+  const rest = o.pts;
   draw(id, {
     type: 'scatter',
     tableHeads: o.heads,
     data: { datasets: [
       { label: 'Countries', data: rest, order: 1, backgroundColor: o.dotColors ? rest.map(o.dotColors) : o.color + 'B3', borderColor: o.dotBorder || '#fff', borderWidth: 1, pointRadius: 4.5, pointHoverRadius: 6.5 },
-      { label: 'Mock profiles', data: prof, order: 0, backgroundColor: HILITE, borderColor: '#fff', borderWidth: 2, pointRadius: 7, pointHoverRadius: 9, pointStyle: 'rectRot' },
       { type: 'line', label: 'Trend line', data: o.fit.line, order: 2, borderColor: INK, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0, fill: false, tension: 0 }
     ] },
     options: {
@@ -470,7 +440,7 @@ function decileScatter(id, o) {
         y: decileAxis(o.yTitle, o.color)
       }
     },
-    plugins: [labelPlugin, r2Plugin]
+    plugins: [r2Plugin]
   });
 }
 
@@ -481,7 +451,7 @@ function renderComparisons(root) {
   const both = metricValues(norm);
   const deciles = { consumer: indicatorDeciles(both.consumer), api: indicatorDeciles(both.api) };
   cmpState = { norm, cor, deciles, fits: {} };
-  const xTitle = cor.label + (cor.unit ? ' (' + cor.unit + ')' : '');
+  const xTitle = cor.label + (cor.unit ? ' (' + cor.unit.trim() + ')' : '');
   ['consumer', 'api'].forEach(k => {
     const pts = countries.map(n => ({ x: corValue(n, cor), y: deciles[k][n], name: n }));
     const fit = fitLinear(pts);
@@ -494,7 +464,78 @@ function renderComparisons(root) {
       heads: { x: cor.label, y: `${IND[k]} decile` },
       tip: c => ` ${c.raw.name}: ${c.raw.x}${cor.unit}, decile ${c.raw.y}`
     });
+    renderComparisonHeat(root, norm, cor, deciles, k);
   });
+}
+
+// shared: a tooltip that lists a heatmap cell's countries on hover or keyboard focus. rows: .heat-cell elements carry data-d and data-b
+function attachHeatTip(box, who, head) {
+  box.style.position = 'relative';
+  const tip = document.createElement('div'); tip.setAttribute('role', 'tooltip');
+  tip.style.cssText = `position:absolute;z-index:5;display:none;max-width:260px;background:#fff;border:1px solid ${T.gray200};box-shadow:${T.shadowSm};padding:0.5rem 0.65rem;font-size:0.8125rem;line-height:1.4;color:${INK};pointer-events:none;`;
+  box.appendChild(tip);
+  const show = rc => { const d = +rc.dataset.d, b = +rc.dataset.b, list = who[d][b].slice().sort(); if (!list.length) { tip.style.display = 'none'; return; }
+    tip.innerHTML = `<strong>${list.length} ${list.length === 1 ? 'country' : 'countries'}</strong> <span style="color:${T.gray600};">${esc(head(d, b))}</span><br>${list.map(n => esc(I18N.t(n))).join(', ')}`;
+    const br = box.getBoundingClientRect(), r = rc.getBoundingClientRect();
+    tip.style.display = 'block';
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let y = r.top - br.top - th - 6; if (y < 0) y = r.bottom - br.top + 6;
+    tip.style.left = Math.max(0, Math.min(r.left - br.left + r.width / 2 - tw / 2, br.width - tw)) + 'px'; tip.style.top = y + 'px'; };
+  box.querySelectorAll('.heat-cell').forEach(rc => { rc.addEventListener('mouseenter', () => show(rc)); rc.addEventListener('focus', () => show(rc)); rc.addEventListener('mouseleave', () => { tip.style.display = 'none'; }); rc.addEventListener('blur', () => { tip.style.display = 'none'; }); });
+}
+// Consumer AI use decile against API token volume decile: a 10 x 10 count heatmap plus the countries where the two differ most
+function renderDecileGrid(deciles) {
+  const id = 'c-decgrid', el = document.getElementById(id); if (!el) return;
+  const nm = n => n === 'United States of America' ? 'United States' : n;
+  const cnt = d3.range(10).map(() => new Array(10).fill(0)), who = d3.range(10).map(() => d3.range(10).map(() => []));
+  countries.forEach(n => { const x = deciles.consumer[n] - 1, y = deciles.api[n] - 1; cnt[y][x]++; who[y][x].push(nm(n)); });
+  const mx = Math.max(1, ...cnt.map(r => Math.max(...r))), ramp = d3.interpolateRgb('#f4f6fa', NAVY);
+  setHead(id, `${IND.consumer} and ${IND.api} deciles`, `Each cell counts the countries in a pair of deciles: ${IND.consumer} across, ${IND.api} up. Decile 1 is the lowest group and decile 10 the highest. Cells on the outlined diagonal have the same decile on both. Hover or focus a cell to list its countries.`);
+  // the card stretches to the height of the map beside it: measure the room left and make the rows taller to use it
+  const box0 = el.querySelector('.chart-box'), cv0 = box0.querySelector('canvas'); if (cv0) cv0.remove();
+  box0.innerHTML = ''; box0.style.minHeight = '0'; box0.style.overflow = 'visible';
+  const room = box0.clientHeight, L = 40, Tp = 6, cw = 34, W = L + 10 * cw + 6, vbScale = (box0.clientWidth || W) / W;
+  const ch = Math.max(28, Math.min(48, room > 0 ? (room / vbScale - Tp - 46) / 10 : 28)), H = Tp + 10 * ch + 46;
+  let g = '';
+  cnt.forEach((row, yi) => row.forEach((n, xi) => { const x = L + xi * cw, y = Tp + (9 - yi) * ch, f = n ? ramp(0.15 + 0.85 * n / mx) : '#fff';
+    g += `<rect class="heat-cell" data-d="${yi}" data-b="${xi}" ${n ? 'tabindex="0"' : ''} x="${x}" y="${y}" width="${cw - 2}" height="${ch - 2}" fill="${f}" stroke="${xi === yi ? INK : n ? 'none' : T.gray200}" stroke-width="${xi === yi ? 1.25 : 1}"></rect>`;
+    if (n) g += `<text x="${x + cw / 2 - 1}" y="${y + ch / 2 + 3}" text-anchor="middle" font-size="11" font-weight="600" fill="${inkOn(f)}" pointer-events="none">${n}</text>`; }));
+  d3.range(10).forEach(i => { g += `<text x="${L - 7}" y="${Tp + (9 - i) * ch + ch / 2 + 3}" text-anchor="end" font-size="11" fill="${T.gray600}">${i + 1}</text><text x="${L + i * cw + cw / 2 - 1}" y="${Tp + 10 * ch + 13}" text-anchor="middle" font-size="11" fill="${T.gray600}">${i + 1}</text>`; });
+  g += `<text x="${L + 5 * cw}" y="${Tp + 10 * ch + 34}" text-anchor="middle" font-size="12" font-weight="600" fill="${MCOL.consumer}">${esc(IND.consumer)} (decile)</text>`;
+  g += `<text transform="translate(11 ${Tp + 5 * ch}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="${MCOL.api}">${esc(IND.api)} (decile)</text>`;
+  setHead(id, `${IND.consumer} and ${IND.api} deciles`, `Each cell counts the countries in a pair of deciles: ${IND.consumer} across, ${IND.api} up. Decile 1 is the lowest group and decile 10 the highest. Cells on the outlined diagonal have the same decile on both. Hover or focus a cell to list its countries.`);
+  const box = el.querySelector('.chart-box'), cv = box.querySelector('canvas'); if (cv) cv.remove();
+  box.style.overflow = 'visible'; box.style.minHeight = '0';
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Heatmap: number of countries by ${esc(IND.consumer)} decile and ${esc(IND.api)} decile. Use the Table button for the values.">${g}</svg>`;
+  attachHeatTip(box, who, (d, b) => `${IND.consumer} decile ${b + 1}, ${IND.api} decile ${d + 1}`);
+  const tb = el.querySelector('.table-box');
+  if (tb) tb.innerHTML = `<table style="${sTableBase}"><thead><tr><th style="${sTh}">${esc(IND.api)} decile</th>${d3.range(10).map(i => `<th style="${sThEnd}">${IND.consumer.split(' ')[0]} ${i + 1}</th>`).join('')}</tr></thead><tbody>${cnt.map((r, yi) => [yi + 1, r]).reverse().map(([d, r]) => `<tr><td style="${sTd}">${d}</td>${r.map(n => `<td style="${sTdEnd}">${n}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+// Heatmap view of the same comparison: countries counted in bands of the comparator (x) and deciles (y), so dots never hide each other
+function renderComparisonHeat(root, norm, cor, deciles, k) {
+  const id = 'c-heat-' + k, el = document.getElementById(id); if (!el) return;
+  const NB = 8, step = (cor.hi - cor.lo) / NB, fmtE = v => (cor.unit === '%' || cor.hi - cor.lo > 20) ? Math.round(v) : (Math.round(v * 100) / 100);
+  const bin = v => Math.min(NB - 1, Math.max(0, Math.floor((v - cor.lo) / step)));
+  const cnt = d3.range(10).map(() => new Array(NB).fill(0)), who = d3.range(10).map(() => d3.range(NB).map(() => []));
+  countries.forEach(n => { const b = bin(corValue(n, cor)), d = deciles[k][n]; cnt[d - 1][b]++; who[d - 1][b].push(n === 'United States of America' ? 'United States' : n); });
+  const mx = Math.max(1, ...cnt.map(r => Math.max(...r))), col = MCOL[k], ramp = d3.interpolateRgb('#f4f6fa', col);
+  const L = 44, Tp = 8, cw = 54, ch = 30, W = L + NB * cw + 8, H = Tp + 10 * ch + 52;
+  let g = '';
+  cnt.forEach((row, di) => row.forEach((n, b) => { const x = L + b * cw, y = Tp + (9 - di) * ch, f = n ? ramp(0.18 + 0.82 * n / mx) : '#fff';
+    g += `<rect class="heat-cell" data-d="${di}" data-b="${b}" ${n ? 'tabindex="0"' : ''} x="${x}" y="${y}" width="${cw - 2}" height="${ch - 2}" fill="${f}" stroke="${n ? 'none' : T.gray200}"></rect>`;
+    if (n) g += `<text x="${x + cw / 2 - 1}" y="${y + ch / 2 + 3}" text-anchor="middle" font-size="12" font-weight="600" fill="${inkOn(f)}">${n}</text>`; }));
+  d3.range(10).forEach(di => { g += `<text x="${L - 8}" y="${Tp + (9 - di) * ch + ch / 2 + 3}" text-anchor="end" font-size="12" fill="${T.gray600}">${di + 1}</text>`; });
+  d3.range(NB).forEach(b => { g += `<text x="${L + b * cw + cw / 2 - 1}" y="${Tp + 10 * ch + 14}" text-anchor="middle" font-size="11" fill="${T.gray600}">${fmtE(cor.lo + b * step)}\u2013${fmtE(cor.lo + (b + 1) * step)}</text>`; });
+  g += `<text x="${L + NB * cw / 2}" y="${Tp + 10 * ch + 38}" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}">${esc(cor.label + (cor.unit ? ' (' + cor.unit.trim() + ')' : ''))}</text>`;
+  g += `<text transform="translate(12 ${Tp + 5 * ch}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="${col}">${esc(IND[k])} (decile)</text>`;
+  setHead(id, `${IND[k]} decile and ${cor.label.toLowerCase()}`, `Each cell counts the countries in a band of ${cor.label.toLowerCase()} (across) and an ${IND[k]} decile (up), with ${IND[k]} ${NORM[norm]}. Decile 1 is the lowest group and decile 10 the highest. Hover or focus a cell to list its countries.`);
+  const box = el.querySelector('.chart-box'), cv = box.querySelector('canvas'); if (cv) cv.remove();
+  box.style.overflow = 'visible'; box.style.minHeight = '0';
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Heatmap: number of countries by ${esc(cor.label.toLowerCase())} band and ${esc(IND[k])} decile. Use the Table button for the values.">${g}</svg>`;
+  attachHeatTip(box, who, (d, b) => `decile ${d + 1}, ${fmtE(cor.lo + b * step)}\u2013${fmtE(cor.lo + (b + 1) * step)}${cor.unit}`);
+  const tb = el.querySelector('.table-box');
+  if (tb) tb.innerHTML = `<table style="${sTableBase}"><thead><tr><th style="${sTh}">Decile</th>${d3.range(NB).map(b => `<th style="${sThEnd}">${fmtE(cor.lo + b * step)}\u2013${fmtE(cor.lo + (b + 1) * step)}</th>`).join('')}</tr></thead><tbody>${cnt.map((r, di) => [di + 1, r]).reverse().map(([d, r]) => `<tr><td style="${sTd}">${d}</td>${r.map(n => `<td style="${sTdEnd}">${n}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 function renderBenchmark(root, code, c, q) {
@@ -538,19 +579,22 @@ const WA_TREE = {   // O*NET IWAs under each GWA that the sampling standard can 
   'Interpreting the meaning of information for others': [['Explain technical details of products or services', 1.3], ['Interpret language, cultural, or religious information for others', 1.0], ['Explain regulations, policies, or procedures', 0.6], ['Explain medical information to patients or family members', 0.3], ['Other activities in this group (published half-yearly, annually or by region)', 0.2]],
   'Providing consultation and advice to others': [['Advise others on the design or use of technologies', 6.2], ['Advise others on products or services', 6.0], ['Counsel others about personal matters', 2.4], ['Advise patients or clients on medical issues', 2.4], ['Advise others on business or operational matters', 2.1], ['Advise others on financial matters', 1.7], ['Other activities in this group (published half-yearly, annually or by region)', 3.1]]
 };
+let waRegion = '';
 let waData = [], waSel = null, waW = 0, waFocus = null;
 function relLum(col) { const c = d3.rgb(col), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
 const contrastOf = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const inkOn = bg => contrastOf(bg, '#ffffff') >= contrastOf(bg, '#161616') ? '#ffffff' : '#161616';
 
-function waBuild(key, c) {
+function waBuild(key, c, region) {
   const gs = shares(key + 'gwa', GWA, GWA_W, c.tilt);
+  const rgs = shares(region + 'gwa', GWA, GWA_W, null);   // regional benchmark: mock regional average, no country tilt
   const items = GWA.map((name, i) => {
     const iw = WA_TREE[name], tot = gs[i];
     const raw = shares(key + 'wa' + i, iw.map(x => x[0]), iw.map(x => x[1]), c.tilt).map(p => tot * p / 100);
     const tenths = raw.map(v => Math.round(v * 10));           // round to 0.1 so the IWAs add up to the GWA
     tenths[tenths.indexOf(Math.max(...tenths))] += Math.round(tot * 10) - tenths.reduce((a, b) => a + b, 0);
-    return { name, share: tot, iwas: iw.map((x, j) => ({ name: x[0], value: tenths[j] / 10, other: x[0].startsWith('Other activities') })).sort((a, b) => (a.other - b.other) || (b.value - a.value)) };
+    const rraw = shares(region + 'wa' + i, iw.map(x => x[0]), iw.map(x => x[1]), null).map(p => rgs[i] * p / 100);
+    return { name, share: tot, regShare: rgs[i], iwas: iw.map((x, j) => ({ name: x[0], value: tenths[j] / 10, reg: r1(rraw[j]), other: x[0].startsWith('Other activities') })).sort((a, b) => (a.other - b.other) || (b.value - a.value)) };
   }).sort((a, b) => b.share - a.share);
   const ramp = d3.interpolateRgb(NAVY, '#a9bbe3');
   items.forEach((d, i) => { d.color = ramp(items.length > 1 ? 0.92 * i / (items.length - 1) : 0); });
@@ -568,7 +612,7 @@ function waLayout(root) {
     host.style.height = (waData.length * (rowH + gap) - gap) + 'px';
     host.innerHTML = waData.map((d, i) => { const sel = d.name === waSel;
       return btn(d, `left:0;top:${i * (rowH + gap)}px;width:100%;height:${rowH}px;`,
-        `<span class="wa-name" style="font-size:0.9375rem">${esc(d.name)}</span><span class="wa-foot" style="align-items:center;"><span class="wa-pct" style="font-size:1.25rem">${d.share}%</span><i class="loop ${sel ? 'loop-angle-down' : 'loop-angle-right'}" aria-hidden="true"></i></span>`,
+        `<span class="wa-name" style="font-size:0.9375rem">${esc(d.name)}</span><span class="wa-foot" style="align-items:center;"><span><span class="wa-pct" style="font-size:1.25rem">${d.share}%</span><span class="wa-reg" title="${esc(waRegion)} average">Regional ${d.regShare}%</span></span><i class="loop ${sel ? 'loop-angle-down' : 'loop-angle-right'}" aria-hidden="true"></i></span>`,
         'flex-direction:row;align-items:center;gap:12px;'); }).join('');
   } else {
     const H = Math.round(Math.min(540, W * 0.42));
@@ -581,7 +625,7 @@ function waLayout(root) {
       const nameSize = big ? '1.25rem' : small ? '0.8125rem' : '1.0625rem', pctSize = big ? '1.75rem' : small ? '1rem' : '1.375rem';
       const tag = w < 110 ? '' : `<span class="wa-tag">${sel ? 'Shown below' : (n => n + (n === 1 ? ' activity' : ' activities'))(d.iwas.filter(x => !x.other).length)} <i class="loop ${sel ? 'loop-angle-down' : 'loop-angle-right'}" aria-hidden="true"></i></span>`;
       return btn(d, `left:${l.x0}px;top:${l.y0}px;width:${w}px;height:${hh}px;`,
-        `<span class="wa-name" style="font-size:${nameSize}">${esc(d.name)}</span><span class="wa-foot"${w < 170 ? ' style="flex-direction:column;align-items:flex-start;gap:4px;"' : ''}><span class="wa-pct" style="font-size:${pctSize}">${d.share}%</span>${tag}</span>`);
+        `<span class="wa-name" style="font-size:${nameSize}">${esc(d.name)}</span><span class="wa-foot"${w < 170 ? ' style="flex-direction:column;align-items:flex-start;gap:4px;"' : ''}><span><span class="wa-pct" style="font-size:${pctSize}">${d.share}%</span><span class="wa-reg" title="${esc(waRegion)} average">Regional ${d.regShare}%</span></span>${tag}</span>`);
     }).join('');
   }
   if (waFocus) { const b = Array.from(host.querySelectorAll('.wa-tile')).find(x => x.dataset.name === waFocus); if (b) b.focus(); waFocus = null; }
@@ -594,15 +638,17 @@ function waDetail(root) {
   el.innerHTML = `<div style="border-left:6px solid ${d.color};padding:0.125rem 0 0.25rem 1.25rem;">
     <div style="font-size:0.8125rem;color:${T.gray600};">All work activities / <strong style="color:${T.gray800};">${esc(d.name)}</strong></div>
     <h4 style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:${NAVY};margin:0.25rem 0 0;">${esc(d.name)}</h4>
-    <p style="font-size:0.875rem;color:${T.gray600};margin:0.25rem 0 0.75rem;">${(n => n === 1 ? 'One intermediate work activity (IWA)' : n + ' intermediate work activities (IWAs)')(d.iwas.filter(x => !x.other).length)} under this work activity can be reported for each country every quarter; rarer ones are published half-yearly, annually or by region. Together the work activity makes up ${d.share}% of consumer AI activity.</p>
+    <p style="font-size:0.875rem;color:${T.gray600};margin:0.25rem 0 0.75rem;">${(n => n === 1 ? 'One intermediate work activity (IWA)' : n + ' intermediate work activities (IWAs)')(d.iwas.filter(x => !x.other).length)} under this work activity can be reported for each country every quarter; rarer ones are published half-yearly, annually or by region. Together the work activity makes up ${d.share}% of consumer AI activity, against a regional benchmark of ${d.regShare}% (${esc(waRegion)}). Each figure below is that activity's share of all consumer AI activity, so the activities add up to ${d.share}%.</p>
+    <p style="font-size:0.8125rem;font-weight:600;color:${T.gray800};margin:0 0 0.25rem;">Share of all consumer AI activity (%)</p>
     ${d.iwas.map(x => `<div class="wa-row"><div class="wa-row-label">${esc(x.name)}</div>
       <div class="wa-row-track"><div style="height:100%;width:${(100 * x.value / max).toFixed(1)}%;background:${MCOL.consumer};"></div></div>
-      <div class="wa-row-val"><strong>${x.value}%</strong> <span style="color:${T.gray600};">${Math.round(100 * x.value / d.share)}% of this activity</span></div></div>`).join('')}
+      <div class="wa-row-val"><strong>${x.value}%</strong></div></div>`).join('')}
   </div>`;
 }
 
-function renderWorkActivities(root, key, c) {
-  waData = waBuild(key, c);
+function renderWorkActivities(root, key, c, region) {
+  waRegion = region;
+  waData = waBuild(key, c, region);
   if (!waData.some(d => d.name === waSel)) waSel = waData[0].name;
   waLayout(root);
   // second tab: the ten largest intermediate work activities across all work activities
@@ -798,16 +844,15 @@ function renderCountry(root) {
 
   const topicShare = shares(key + 'topic', TOPICS, TOPIC_W, c.tilt), [tl] = sortDesc(TOPICS, topicShare);
   const ind10M = shareSeries(code, 'i10', shares(code + 'i10', IND10, IND10_W, c.tilt), IND10_TREND, 0.05), api10 = ind10M[q], [al] = sortDesc(IND10, api10);
-  // quarterly change of the two core indicators, from the same series the benchmark charts draw
-  const chg = (kind, who) => { const sr = benchSeries(kind, who); return q > 0 ? { v: r1(100 * (sr[q] / sr[q - 1] - 1)), lvl: Math.round(sr[q]) } : { v: null, lvl: Math.round(sr[q]) }; };
-  const signed = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(1) + '%';
-  const qcard = kind => {
-    const me = chg(kind, code);
-    return [IND[kind], me.v == null ? 'n/a' : signed(me.v), 'QoQ change in Growth Index', MCOL[kind]];
-  };
+  // regional comparator: the country's latest level next to its region's, from the same series as the benchmark charts
+  const rawAt = (kind, who) => benchSeries(kind, who)[q] * BENCH_ENDS[kind].World[0] / 100;
+  const cCard = () => { const me = rawAt('consumer', code), rg = rawAt('consumer', REGION[code]);
+    return ['Consumer AI use', Math.round(me) + '%', `of working-age people use AI monthly. Regional average (${REGION[code]}): ${Math.round(rg)}%.`, MCOL.consumer]; };
+  const aCard = () => { const x = rawAt('api', code) / rawAt('api', REGION[code]);
+    return ['API token volume', x.toFixed(1) + '\u00d7', `the regional level. ${REGION[code]} = 1.0\u00d7; above 1.0\u00d7 means more tokens per resident than the regional average.`, MCOL.api]; };
   const cards = [
-    qcard('consumer'),
-    qcard('api'),
+    cCard(),
+    aCard(),
     ['Primary language of AI use', c.lang, c.lang2],
     ['Largest occupational topic', tl[0], 'Occupational topic with the largest share of sampled consumer AI activity'],
     ['Largest API industry', al[0], 'Industry with the largest share of API tokens']
@@ -821,9 +866,9 @@ function renderCountry(root) {
   renderBenchmark(root, code, c, q);
 
   // consumer
-  hbar('c-usetype', ['Work', 'Personal', 'Education'], shares(key + 'use', ['Work', 'Personal', 'Education'], c.use.map(v => v), null).map((v, i) => r1(c.use[i] + (v - c.use[i]) * 0.3)));
+  hbar('c-usetype', ['Work', 'Personal', 'Learning'], shares(key + 'use', ['Work', 'Personal', 'Learning'], c.use.map(v => v), null).map((v, i) => r1(c.use[i] + (v - c.use[i]) * 0.3)));
   hbar('c-lang', c.langs.map(l => l[0]), c.langs.map(l => l[1]));
-  renderWorkActivities(root, key, c);
+  renderWorkActivities(root, key, c, REGION[code]);
   renderIndustryConsumer(root, key, c);
 
   renderOccupations(root, code, topicShare);
@@ -1007,7 +1052,7 @@ function initModal(root) {
       aBody.innerHTML = `<p>In the live site this downloads a formatted report for <strong>${esc(c.name)}, ${q}</strong>: the headline cards, every chart on the ${esc(IND.consumer)} and ${esc(IND.api)} tabs, and a methods note.</p><p style="margin:0;">Not generated in this mock.</p>`;
     } else {
       copyText = 'country,period,section,indicator,category,value\n' +
-        [['consumer', 'use_type', 'Work', c.use[0]], ['consumer', 'use_type', 'Personal', c.use[1]], ['consumer', 'use_type', 'Education', c.use[2]]].concat(c.langs.map(l => ['consumer', 'language', l[0], l[1]])).map(rw => `${c.name},${q},${rw.join(',')}`).join('\n') + '\n...';
+        [['consumer', 'use_type', 'Work', c.use[0]], ['consumer', 'use_type', 'Personal', c.use[1]], ['consumer', 'use_type', 'Learning', c.use[2]]].concat(c.langs.map(l => ['consumer', 'language', l[0], l[1]])).map(rw => `${c.name},${q},${rw.join(',')}`).join('\n') + '\n...';
       aTitle.textContent = 'Country data (.csv)';
       aBody.innerHTML = `<p>In the live site this downloads every indicator for <strong>${esc(c.name)}, ${q}</strong> in long format. First rows:</p><pre style="background:${T.gray100};border:1px solid ${T.gray200};border-radius:${T.radius};padding:0.75rem;font-size:0.8125rem;max-height:18rem;overflow:auto;white-space:pre-wrap;">${esc(copyText)}</pre>`;
     }
@@ -1080,10 +1125,10 @@ const QX_FIT = {
 const QX_W3 = {
   cards: [
     { n: 'LinkedIn', tag: 'Partnership data', links: [['OECD.AI definitions', 'https://oecd.ai/en/linkedin']],
-      m: 'Job postings and the skills they request; skills and certifications that members list on their profiles. One taxonomy of 39,000+ skills.',
+      m: 'Job postings and the skills they request; skills and certifications that members list or post on their profiles (posted certifications by field, country and quarter). One taxonomy of 39,000+ skills.',
       w: 'Self-reported: certifications on profiles are not verified, and members favor formal, knowledge-intensive jobs. OECD.AI shows only countries where LinkedIn covers at least 40% of the labour force.' },
     { n: 'Coursera', tag: 'Partnership data', links: [['Global Skills Report 2025', 'https://blog.coursera.org/presenting-courseras-2025-global-skills-report-the-skills-trends-shaping-the-future-of-education-and-employment'], ['Global Skills Report 2026', 'https://www.coursera.org/gsi']],
-      m: 'Enrollments and course completions by skill and country, through the partnership. The public report covers 300M+ Coursera and Udemy learners in 98 countries (2026 edition) but gives country rankings, not country series.',
+      m: 'Enrollments and course completions (certifications earned) by skill and country, through the partnership; combined with LinkedIn posted certifications into a common certification signal (to be defined). The public report covers 300M+ Coursera and Udemy learners in 98 countries (2026 edition) but gives country rankings, not country series.',
       w: 'Counts people learning on one platform, who are not the workforce; single-country counts can be small.' }
   ],
   also: [],
@@ -1146,8 +1191,8 @@ const QX = [
     ask: ['Is AI use low because few people are online, or because people who are online do not use it?', 'For people who are not online, is the gap network coverage, or getting people who are covered online?', 'Among people who are covered, is the barrier the cost of data, devices or electricity?', 'If district-level Index data become available: in which districts are both connection quality and AI use low?'],
     scope: 'The Index measures use, not infrastructure. Here infrastructure means network coverage and quality, the cost of data, devices and electricity, each measured by a supplemental dataset.',
     index: [{ k: 'c', t: 'Consumer AI use', d: 'share of the working-age population using AI monthly; also per internet user' }, { k: 'c', t: 'Consumer AI use by Admin 2 district', d: 'prospective; part b' }],
-    supps: [{ t: 'ITU', d: 'population covered by a 4G network; internet use among people of working age (from household surveys)' }, { t: 'ITU price baskets', d: '2 GB mobile data basket as % of monthly GNI per capita' }, { t: 'ITU household ICT data, World Bank WDI', d: 'mobile phone ownership, household computers; electricity access' }, { t: 'Ookla', d: 'speed and latency tiles, fixed and mobile, aggregated to Admin 2 (part b)' }, { t: 'WorldPop or census', d: 'working-age population by Admin 2, to weight Ookla tiles and as the denominator (part b)' }],
-    also: [['Ookla Open Data', QX_URL.ookla, 'speed and latency tiles of about 610 m, quarterly']],
+    supps: [{ t: 'ITU', d: 'population covered by a 4G network; internet use among people of working age (from household surveys)' }, { t: 'ITU price baskets', d: '2 GB mobile data basket as % of monthly GNI per capita' }, { t: 'ITU household ICT data, World Bank WDI', d: 'mobile phone ownership, household computers; electricity access' }, { t: 'Ookla', d: 'download and upload speed and latency tiles, fixed and mobile, aggregated to Admin 2 (part b); country medians for the speed comparison' }, { t: 'WorldPop or census', d: 'working-age population by Admin 2, to weight Ookla tiles and as the denominator (part b)' }],
+    also: [['Ookla Open Data', QX_URL.ookla, 'download and upload speed and latency tiles of about 610 m, quarterly']],
     limits: ['Why people who are online do not use AI. The funnel locates the gap; skills, language (Question 5) and relevance explain more of it.', 'Cause, in the district view. Districts with faster connections are usually richer and more urban too, so the view ranks districts for further study; it does not show that speed drives use.', 'Small districts. Admin 2 cells below the minimum amount of activity are hidden, so the smallest rural districts, where coverage matters most, may be blank.', 'Ookla speeds come only from people who run speed tests. Districts with few tests have unreliable figures, and no tests does not mean no network.', 'Timing. ITU coverage and internet-use figures are annual and lag; the Index is quarterly.'],
     context: ['Target digital infrastructure where access limits adoption, by combining usage data with connectivity, electricity and device data.', 'Use connectivity and access to inform decisions and investments.'],
     build() {
@@ -1162,12 +1207,19 @@ const QX = [
         series: [{ name: 'Share of the working-age population (%)', color: ['supp', 'supp', 'supp', 'consumer'], data: [100, cov, onl, ai] }],
         legend: [{ name: 'Supplemental: ITU', color: 'supp' }, { name: 'Index: consumer AI activity diffusion', color: 'consumer' }],
         title: `From population to consumer AI use in ${CX}`, sub: 'Share of the working-age population at each step (%)', src: 'ITU (4G population coverage; internet use among people of working age, from household surveys); Index (consumer AI activity diffusion: share of the working-age population using AI monthly). Values are illustrative.', alt: `Bar chart for ${CX}: of the working-age population, ${cov}% covered by 4G, ${onl}% online, ${ai}% using AI monthly.` };
+      const SP = [['Mobile', 'Country', 42, 11], ['Mobile', 'Regional median', 38, 10], ['Mobile', 'World median', 55, 12], ['Fixed', 'Country', 96, 38], ['Fixed', 'Regional median', 120, 62], ['Fixed', 'World median', 100, 55]];
+      const spk = (i, name, t) => { const labels = SP.map(r => r[0] + ': ' + (r[1] === 'Country' ? CX : r[1])), cols = SP.map(r => r[1] === 'Country' ? 'consumer' : 'supp');
+        return { kind: 'lollipop', labels, unit: ' Mbps', tick: '', rowH: 44, noEnd: true, series: [{ name: 'Median ' + name + ' speed (Mbps)', color: cols, data: SP.map(r => r[i]) }],
+          legend: [{ name: CX, color: 'consumer' }, { name: 'Comparison: Ookla regional and world medians', color: 'supp' }],
+          title: 'Median ' + name + ' speed: ' + CX + ' against the region and the world', sub: 'Mbps, latest quarter; mobile and fixed connections shown separately', src: 'Ookla Open Data (Speedtest Global Performance), medians across tiles, latest quarter. Values are illustrative.',
+          alt: 'Lollipop chart of median ' + name + ' speed in Mbps for mobile and fixed connections: ' + SP.map(r => r[0] + ' ' + (r[1] === 'Country' ? CX : r[1]) + ' ' + r[i] + ' Mbps').join('; ') + '.' }; };
+      const speed = { dl: spk(2, 'download'), ul: spk(3, 'upload') };
       const head = ug > cg ? 'Most people who are offline live where there is a network' : 'The network itself is the largest gap';
       const scat = { kind: 'scatter', title: `Connection speed and consumer AI use in ${CX}, by district`, sub: 'One dot per Admin 2 district; latest quarter', src: 'Ookla open data aggregated to Admin 2 districts; Index consumer AI activity diffusion by Admin 2 (prospective); WorldPop or census working-age population. Values are illustrative.', alt: `Scatter plot for ${CX}: median mobile download speed against consumer AI use per 100 people, one dot per district.`,
         xl: 'Median mobile download speed (Mbps, Ookla)', yl: 'AI users per 100 working-age people (Index)', pts: seen.map(d => ({ x: d.s, y: d.a, n: d.n, c: QX_BIV[cls(d)[1]][cls(d)[0]] })) };
       return {
         title: `How does infrastructure limit AI use in ${CX}?`,
-        chart: funnel,
+        chart: funnel, speed,
         note: { head, text: [`${cg}% of people in ${CX} live outside 4G coverage, while ${ug}% are covered but not online. ${ug > cg ? 'Getting covered people online matters more than extending the network.' : 'Extending the network matters more than getting covered people online.'}`, `${ai}% of the population uses AI: ${perNet} in every 100 internet users. For people already online, skills, language and relevance are more likely limits than the network.`] },
         tiles: [{ v: basket + '%', l: `of monthly GNI per capita buys a 2 GB mobile data basket (target: 2% or less)`, s: 'ITU price baskets', k: 's' }, { v: phone + '%', l: 'of people own a mobile phone', s: 'ITU household ICT data', k: 's' }, { v: comp + '%', l: 'of households have a computer', s: 'ITU household ICT data', k: 's' }, { v: elec + '%', l: 'of the population has access to electricity', s: 'World Bank WDI', k: 's' }],
         sub: { map: D, cls, scat, tot,
@@ -1223,7 +1275,8 @@ const QX = [
       const sk = [['Content writing', -1.1, 1], ['Translation', -0.9, 1], ['Copyediting and proofreading', -0.7, 1], ['Graphic design', -0.6, 1], ['Data entry', -0.5, 1], ['Data analysis', 0.8, 1], ['Using generative AI tools (AI literacy)', 1.2, 2], ['Machine learning (AI engineering)', 0.4, 2], ['Project management', 0.3, 0], ['Client relationship management', 0.2, 0]].sort((x, y) => x[1] - y[1]);
       const fresh = ['Prompt writing', 'Reviewing AI output', 'AI policy and governance', 'Building AI agents'];
       const ex = sk.filter(s => s[2] === 1), ot = sk.filter(s => s[2] === 0), av = a => r1(a.reduce((s, x) => s + x[1], 0) / a.length);
-      const cf = [['Content writing and editing', -1.0, 1], ['Graphic design', -0.9, 1], ['Translation', -0.5, 1], ['Electrical and technical trades', 0.4, 0], ['Healthcare and caregiving', 0.5, 0], ['AI engineering', 0.6, 2], ['Project management', 0.7, 0], ['Cybersecurity', 0.8, 0], ['Data analytics', 1.2, 0], ['AI literacy', 2.1, 2]];
+      // [field, Coursera completions change, LinkedIn posted certifications change] in percentage points; kept as two series until a common signal is built
+      const cf = [['Content writing and editing', -1.0, -0.7], ['Graphic design', -0.9, -0.8], ['Translation', -0.5, -0.3], ['Electrical and technical trades', 0.4, 0.2], ['Healthcare and caregiving', 0.5, 0.7], ['AI engineering', 0.6, 0.9], ['Project management', 0.7, 0.4], ['Cybersecurity', 0.8, 1.0], ['Data analytics', 1.2, 0.9], ['AI literacy', 2.1, 1.6]];
       const CC = [T.gray400, T.gray400, T.gray800], LEG = [{ name: 'AI skills', color: T.gray800 }, { name: 'Other skills', color: T.gray400 }];
       const sLo = v => Math.floor(Math.min.apply(null, v) * 1.6 * 2) / 2, sHi = v => Math.ceil(Math.max.apply(null, v) * 1.45 * 2) / 2;
       return {
@@ -1234,8 +1287,10 @@ const QX = [
           title: `What broad work activities people in this occupation in ${CX} use AI for`, sub: 'Share of the occupation’s work-related consumer AI activity (%), by O*NET general work activity (GWA). Values are illustrative.', src: 'Index: work use type, occupational topic, general work activities (GWAs). Values are illustrative.', alt: `Bar chart for ${CX}: general work activities by share of the selected occupation’s work-related consumer AI activity.` },
         C: { kind: 'bars', horizontal: true, signed: true, rowH: 38, tick: '', labels: sk.map(s => s[0]), unit: ' pts', min: sLo(sk.map(s => s[1])), max: sHi(sk.map(s => s[1])), series: [{ name: 'Change in share of postings, 2025 Q1 to 2026 Q3 (percentage points)', color: sk.map(s => CC[s[2]]), data: sk.map(s => s[1]) }], legend: LEG,
           title: `Change in the skills employers request in ${CX}`, sub: 'Share of LinkedIn job postings requesting each skill: change from 2025 Q1 to 2026 Q3, in percentage points', src: 'LinkedIn job postings (partnership data). Values are illustrative.', alt: `Diverging bar chart for ${CX}: change in the share of job postings requesting ten skills.` },
-        D: { kind: 'bars', horizontal: true, signed: true, rowH: 38, tick: '', labels: cf.map(s => s[0]), unit: ' pts', min: sLo(cf.map(s => s[1])), max: sHi(cf.map(s => s[1])), series: [{ name: 'Change in share of certifications, 2025 Q1 to 2026 Q3 (percentage points)', color: cf.map(s => CC[s[2]]), data: cf.map(s => s[1]) }], legend: [{ name: 'AI skills', color: T.gray800 }, { name: 'Other fields', color: T.gray400 }],
-          title: `Change in the fields people get certified in, ${CX}`, sub: 'Share of certifications and course completions in each field: change from 2025 Q1 to 2026 Q3, in percentage points', src: 'Coursera course completions and LinkedIn certifications (partnership data). Values are illustrative.', alt: `Diverging bar chart for ${CX}: change in the share of certifications by field, including AI skills.` },
+        D: { kind: 'bars', horizontal: true, signed: true, rowH: 52, tick: '', labels: cf.map(s => s[0]), unit: ' pts', min: sLo(cf.map(s => Math.min(s[1], s[2]))), max: sHi(cf.map(s => Math.max(s[1], s[2]))),
+          series: [{ name: 'Coursera course completions (percentage points)', color: T.gray800, data: cf.map(s => s[1]) }, { name: 'LinkedIn posted certifications (percentage points)', color: 'consumer', data: cf.map(s => s[2]) }],
+          legend: [{ name: 'Coursera course completions', color: T.gray800 }, { name: 'LinkedIn posted certifications', color: 'consumer' }],
+          title: `Change in the fields people get certified in, ${CX}`, sub: 'Share of certifications in each field, by source: change from 2025 Q1 to 2026 Q3, in percentage points', src: 'Coursera course completions and LinkedIn posted certifications (partnership data), shown separately; a common signal is still to be defined. Values are illustrative.', alt: `Grouped diverging bar chart for ${CX}: change in the share of certifications by field, from Coursera completions and LinkedIn posted certifications, including AI skills.` },
         noteA: { head: `AI is moving fastest into ${lcs(ch[0].l)}`, text: [`${ch[0].l} gained ${ch[0].d} points of work-related consumer AI activity in ${CX} since 2025 Q1, and ${lcs(ch[1].l)} ${ch[1].d} points. ${A.labels[0]} still has the largest share (${u1[0]}%).`, 'A rising share shows where AI is becoming part of work, which is where curricula need to change first.'] },
         noteB: { head: 'Where learners will meet AI at work', text: ['The activities at the top are where graduates are most likely to meet AI.', `${mhp}% of this occupation’s AI requests in ${CX} are at medium or high proficiency. The Index rates proficiency by occupational topic, not by activity.`] },
         noteC: { head: '', text: [] },
@@ -1394,7 +1449,7 @@ const QX = [
   }
 ];
 
-let qxSel = 0, qxCharts = [], qxOcc = 0, qxReg = 0;
+let qxSel = 0, qxCharts = [], qxOcc = 0, qxReg = 0, qxTab = 0;
 // illustrative Admin 1 regions for the language question: c = share of AI activity, h = main language spoken (%), languages in the question's order
 const QX_REG6 = [
   { n: 'Capital region', c: [78, 18, 3, 0, 1], h: [80, 5, 10, 2, 3] },
@@ -1443,6 +1498,21 @@ function qxBarCfg(c, narrow) {
       plugins: { legend: { display: false }, qxEnd: { unit: c.unit, horiz: hz, stacked: st, signed: !!c.signed, off: !!c.noEnd }, tooltip: { callbacks: { title: t => flat(t[0].label).replace(/,/g, ' '), label: t => ` ${t.dataset.label}: ${t.parsed[hz ? 'x' : 'y']}${c.unit}` } } },
       scales: hz ? { x: { stacked: st, beginAtZero: true, min: c.min, max: c.max, ticks: { callback: tick } }, y: { stacked: st, grid: { display: false }, ticks: { autoSkip: false, font: { size: narrow ? 12 : 14 } } } }
                  : { y: { stacked: st, beginAtZero: true, max: c.max, ticks: { callback: tick } }, x: { stacked: st, grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, minRotation: 0, font: { size: narrow ? 10 : 13 } } } } } };
+}
+// lollipop: a thin stem from zero with a dot and the value at the end; per-row colours come from series.color
+const qxLolli = { id: 'qxLolli', afterDatasetsDraw(ch) {
+  const ctx = ch.ctx, ds = ch.data.datasets[0], m = ch.getDatasetMeta(0); ctx.save(); ctx.font = '600 13px ' + Chart.defaults.font.family; ctx.textBaseline = 'middle';
+  m.data.forEach((el, i) => { const col = Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor;
+    ctx.beginPath(); ctx.arc(el.x, el.y, 7, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(ds.data[i] + ' Mbps', el.x + 13, el.y); });
+  ctx.restore(); } };
+function qxLolliCfg(c, narrow) {
+  const cfg = qxBarCfg(Object.assign({}, c, { horizontal: true, noEnd: true }), narrow);
+  cfg.plugins = [qxLolli];
+  cfg.data.datasets.forEach(d => { d.maxBarThickness = 3; d.barPercentage = 1; d.categoryPercentage = 0.9; });
+  cfg.options.layout = { padding: { right: 80 } };
+  cfg.options.scales.x.title = { display: true, text: 'Median speed (Mbps)', font: { weight: '600' } };
+  return cfg;
 }
 const qxPtLabels = { id: 'qxPtLab', afterDatasetsDraw(ch, a, o) {
   if (!o.on) return; const ctx = ch.ctx, m = ch.getDatasetMeta(0); ctx.save(); ctx.font = '600 12px ' + Chart.defaults.font.family; ctx.fillStyle = INK; ctx.textBaseline = 'middle';
@@ -1530,7 +1600,7 @@ function qxBody(i) {
     step3 = `
       <div class="qx-sub"><span class="qx-subn">a</span>Where AI is moving into work fastest</div>
       <div class="qx-answer">${qxChartBox(b.A, 'qx-canvas')}${qxRead(b.noteA)}</div>
-      <div class="qx-sub"><span class="qx-subn">b</span>What to teach, and at what level</div>
+      <div class="qx-sub"><span class="qx-subn">b</span>What activities within select occupational topics do people use AI for?</div>
       <div class="qx-answer">${qxChartBox(b.B, 'qx-canvas2', pick)}${qxRead(b.noteB)}</div>${qxTiles(b.profTile, 'Proficiency')}
       <div class="qx-sub"><span class="qx-subn">c</span>Which skills employers request less, more, and for the first time</div>
       <div class="qx-answer">${qxChartBox(b.C, 'qx-canvas5', `<div class="qx-new"><b>New in postings since 2025 Q1:</b> ${b.fresh.map(f => `<span>${esc(f)}</span>`).join('')}</div>`)}${qxRead(b.noteC)}</div>
@@ -1539,7 +1609,9 @@ function qxBody(i) {
 `;
   } else {
     step3 = b.chart2 ? `<div class="qx-sub"><span class="qx-subn">a</span>${esc(b.subA)}</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div><div class="qx-sub"><span class="qx-subn">b</span>${esc(b.subB)}</div><div class="qx-answer">${qxChartBox(b.chart2, 'qx-canvas2')}${qxRead(b.note2)}</div>${b.chart3 ? `<div class="qx-sub"><span class="qx-subn">c</span>${esc(b.subC)}</div><div class="qx-answer">${qxChartBox(b.chart3, 'qx-canvas8')}${qxRead(b.note3)}</div>` : ''}${qxTiles(b.tiles, b.tilesHd)}${b.lmap ? `<div class="qx-sub"><span class="qx-subn">c</span>Where consumer AI activity uses regional languages, if the Index reports language by district</div><div class="qx-answer">${qxLangMap(b.lmap)}${qxRead(b.lmap.note)}</div>` : ''}`
-      : b.sub ? `<div class="qx-sub"><span class="qx-subn">a</span>Where the gap is: from population to AI use</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div>${qxTiles(b.tiles)}${qxSubnat(b.sub)}`
+      : b.sub ? `<div class="qx-tg" role="group" aria-label="Question 1 views"><button type="button" class="qx-tgb" data-qx-tab="0" aria-pressed="${qxTab === 0}">Population to AI use</button><button type="button" class="qx-tgb" data-qx-tab="1" aria-pressed="${qxTab === 1}">Connection speeds (Ookla)</button></div>` + (qxTab === 1
+        ? `<div class="qx-sub"><span class="qx-subn">a</span>Download speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.dl, 'qx-canvas9')}</div><div class="qx-sub"><span class="qx-subn">b</span>Upload speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.ul, 'qx-canvas10')}</div>`
+        : `<div class="qx-sub"><span class="qx-subn">a</span>Where the gap is: from population to AI use</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div>${qxTiles(b.tiles)}${qxSubnat(b.sub)}`)
       : `<div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div>${qxTiles(b.tiles)}`;
   }
   const src = w ? `<section class="qx-step"><details class="qx-fact"><summary>Data sources and notes</summary>
@@ -1594,8 +1666,8 @@ function qxRender(root) {
   qxCharts.forEach(ch => ch.destroy()); qxCharts = [];
   if (qxSel < 0) return;
   const q = QX[qxSel], b = q.build();
-  const mk = (id, cc) => { const cv = root.querySelector('#' + id); if (!cv) return; const narrow = cv.parentElement.clientWidth < 520; qxCharts.push(new Chart(cv, I18N.chart(cc.kind === 'line' ? qxLineCfg(cc, narrow) : cc.kind === 'scatter' ? qxScatCfg(cc, narrow) : qxBarCfg(cc, narrow)))); };
-  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { mk('qx-canvas', b.chart); if (b.sub) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.chart3) mk('qx-canvas8', b.chart3); }
+  const mk = (id, cc) => { const cv = root.querySelector('#' + id); if (!cv) return; const narrow = cv.parentElement.clientWidth < 520; qxCharts.push(new Chart(cv, I18N.chart(cc.kind === 'line' ? qxLineCfg(cc, narrow) : cc.kind === 'scatter' ? qxScatCfg(cc, narrow) : cc.kind === 'lollipop' ? qxLolliCfg(cc, narrow) : qxBarCfg(cc, narrow)))); };
+  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { if (qxTab === 1 && b.speed) { mk('qx-canvas9', b.speed.dl); mk('qx-canvas10', b.speed.ul); } else mk('qx-canvas', b.chart); if (b.sub && qxTab !== 1) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.chart3) mk('qx-canvas8', b.chart3); }
 }
 function qxOpen(root, i) {
   qxSel = i; qxRender(root);
@@ -1605,6 +1677,8 @@ function initQx(root) {
   root.querySelector('#qx-matrix').addEventListener('click', ev => {
     const t = ev.target.closest('[data-qx-occ]');
     if (t) { qxOcc = +t.dataset.qxOcc; qxRender(root); const nb = root.querySelector('[data-qx-occ="' + qxOcc + '"]'); if (nb) nb.focus(); return; }
+    const tb = ev.target.closest('[data-qx-tab]');
+    if (tb) { qxTab = +tb.dataset.qxTab; qxRender(root); const nb = root.querySelector('[data-qx-tab="' + qxTab + '"]'); if (nb) nb.focus(); return; }
     const g = ev.target.closest('[data-qx-go]');
     if (g) { qxOpen(root, (qxSel + (+g.dataset.qxGo) + QX.length) % QX.length); return; }
     const b = ev.target.closest('[data-qx]'); if (!b) return;
@@ -1649,14 +1723,11 @@ function init(root) {
   path = d3.geoPath(projection);
   paths = svg.selectAll('path').data(features).join('path').attr('d', path)
     .attr('fill', NODATA).attr('stroke', '#fff').attr('stroke-width', 0.5)
-    .style('cursor', d => PROFILE[d.properties.name] ? 'pointer' : 'default')
-  const profFeats = features.filter(f => PROFILE[f.properties.name]);
-  [['#fff', 4], [HILITE, 1.75]].forEach(([col, w]) => svg.append('g').attr('pointer-events', 'none').selectAll('path').data(profFeats).join('path').attr('d', path).attr('fill', 'none').attr('stroke', col).attr('stroke-width', w).attr('stroke-linejoin', 'round'));
+    .style('cursor', 'default')
   paths.on('mousemove', (ev, d) => {
     const n = d.properties.name, decile = mapState.deciles && mapState.deciles[mapState.ind][n];
     tip.innerHTML = `<strong>${esc(n)}</strong><br>` + (decile == null ? 'No data' :
-      `${esc(IND[mapState.ind])}: decile ${decile}` +
-      (PROFILE[n] ? '<br><em>Click to open the country profile</em>' : ''));
+      `${esc(IND[mapState.ind])}: decile ${decile}`);
     const r = mapEl.getBoundingClientRect();
     tip.style.display = 'block';
     tip.style.left = Math.min(ev.clientX - r.left + 12, r.width - 200) + 'px';

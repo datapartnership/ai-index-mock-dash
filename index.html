@@ -74,13 +74,13 @@
       <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:1.25rem;">
         <div style="flex:2 1 0%;min-width:340px;background:#fff;border:1px solid var(--gray-91);border-top:1px solid var(--teal-60);border-radius:var(--radius-none);padding:1.25rem 1.5rem;box-shadow:var(--shadow-card);">
           <h3 id="map-title" style="font-size:1.15rem;color:var(--blue-12);margin:0;font-family:var(--font-display);"></h3>
-          <p style="font-size:0.875rem;color:var(--gray-36);margin:0.15rem 0 0.75rem;">Countries are grouped into ten deciles for the selected indicator. Decile 1 is the lowest group and decile 10 the highest; no exact country rank is shown. Countries outlined in black have a mock profile below; click one to open it.</p>
+          <p style="font-size:0.875rem;color:var(--gray-36);margin:0.15rem 0 0.75rem;">Countries are grouped into ten deciles for the selected indicator. Decile 1 is the lowest group and decile 10 the highest; no exact country rank is shown.</p>
           <div id="map" style="position:relative;background:#fff;"><div id="map-tip" style="position:absolute;pointer-events:none;background:#fff;border:1px solid var(--gray-91);border-radius:var(--radius-none);padding:0.4rem 0.65rem;font-size:0.8125rem;box-shadow:var(--shadow-dropdown);max-width:16rem;display:none;z-index:5;"></div></div>
           <div id="map-legend" style="display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.8125rem;align-items:center;margin-top:0.5rem;"></div>
           <p style="font-size:0.75rem;color:var(--gray-44);margin:0.5rem 0 0;">Illustrative data. Boundaries are Natural Earth placeholders, not cleared World Bank boundaries.</p>
         </div>
         <div style="flex:1 1 0%;min-width:260px;display:flex;">
-          <div id="c-scatter" data-cc="1" data-title="" data-sub="" data-h="200" style="flex:1;"></div>
+          <div id="c-decgrid" data-cc="1" data-title="" data-sub="" data-h="200" style="flex:1;min-width:0;"></div>
         </div>
       </div>
 
@@ -110,9 +110,21 @@
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
-          <div style="flex:1 1 460px;min-width:0;" id="c-cmp-consumer" data-cc="1" data-title="" data-sub="" data-h="380"></div>
-          <div style="flex:1 1 460px;min-width:0;" id="c-cmp-api" data-cc="1" data-title="" data-sub="" data-h="380"></div>
+        <div class="tab-bar" role="tablist" aria-label="Comparison views" style="margin-bottom:1rem;">
+          <button type="button" class="tab-btn" role="tab" id="tab-cmp-heat" aria-controls="tabpanel-cmp-heat" aria-selected="true" tabindex="0">Heatmaps</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-cmp-scatter" aria-controls="tabpanel-cmp-scatter" aria-selected="false" tabindex="-1">Scatter plots</button>
+        </div>
+        <div role="tabpanel" id="tabpanel-cmp-heat" aria-labelledby="tab-cmp-heat" style="display:block;">
+          <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
+            <div style="flex:1 1 460px;min-width:0;" id="c-heat-consumer" data-cc="1" data-title="" data-sub="" data-h="380"></div>
+            <div style="flex:1 1 460px;min-width:0;" id="c-heat-api" data-cc="1" data-title="" data-sub="" data-h="380"></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="tabpanel-cmp-scatter" aria-labelledby="tab-cmp-scatter" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
+            <div style="flex:1 1 460px;min-width:0;" id="c-cmp-consumer" data-cc="1" data-title="" data-sub="" data-h="380"></div>
+            <div style="flex:1 1 460px;min-width:0;" id="c-cmp-api" data-cc="1" data-title="" data-sub="" data-h="380"></div>
+          </div>
         </div>
         <p style="font-size:0.75rem;color:var(--gray-44);margin:0.5rem 0 0;">Illustrative data. In a published Index, deciles would be calculated from noise-aggregated values, so they show broad groups rather than precise ranks. Correlation is not causation.</p>
 
@@ -191,7 +203,7 @@
               <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start;">
                 <div>
                   <h3 style="font-size:1.15rem;color:var(--blue-12);margin:0;font-family:var(--font-display);">Work activities</h3>
-                  <p style="font-size:0.875rem;color:var(--gray-36);margin:0.15rem 0 0.75rem;max-width:760px;">Share of consumer AI activity (work, personal and education) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter.</p>
+                  <p style="font-size:0.875rem;color:var(--gray-36);margin:0.15rem 0 0.75rem;max-width:760px;">Share of consumer AI activity (work, personal and learning) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter. Each tile also shows the regional average for comparison.</p>
                 </div>
                 <button type="button" id="wa-table-btn" aria-expanded="false" style="min-height:0;padding:0.2rem 0.7rem;font-size:0.8125rem;border:1px solid var(--gray-91);border-radius:0;background:#fff;color:var(--blue-45);cursor:pointer;font-family:var(--font-body);flex:none;">Table</button>
               </div>
@@ -206,9 +218,9 @@
                 <div id="wa-detail" aria-live="polite" style="margin-top:1.5rem;"></div>
               </div>
               <div role="tabpanel" id="tabpanel-wa-use" aria-labelledby="tab-wa-use" style="display:none;">
-                <p style="font-size:0.875rem;color:var(--gray-36);margin:0 0 0.75rem;max-width:760px;">For each work activity, how consumer AI activity splits between work, personal and education use. Each bar adds to 100%. Activities are listed largest first.</p>
+                <p style="font-size:0.875rem;color:var(--gray-36);margin:0 0 0.75rem;max-width:760px;">For each work activity, how consumer AI activity splits between work, personal and learning use. Each bar adds to 100%. Activities are listed largest first.</p>
                 <div id="wa-use-msg" style="display:none;"></div>
-                <div id="c-wause" style="position:relative;min-height:440px;"><canvas role="img" aria-label="Use type split for each work activity: work, personal and education, as shares of consumer AI activity. Use the Table button for the values." style="position:absolute;inset:0;width:100%;height:100%;"></canvas></div>
+                <div id="c-wause" style="position:relative;min-height:440px;"><canvas role="img" aria-label="Use type split for each work activity: work, personal and learning, as shares of consumer AI activity. Use the Table button for the values." style="position:absolute;inset:0;width:100%;height:100%;"></canvas></div>
               </div>
               <div role="tabpanel" id="tabpanel-wa-top" aria-labelledby="tab-wa-top" style="display:none;">
                 <p style="font-size:0.875rem;color:var(--gray-36);margin:0 0 0.5rem;">The ten largest intermediate work activities (IWAs) across all work activities, by share of consumer AI activity (%). Shares of work-related consumer AI activity only are published half-yearly.</p>
@@ -261,7 +273,7 @@
                 <div id="c-indc" style="position:relative;min-height:420px;"><canvas role="img" aria-label="Share of work-related consumer AI activity by industry. Use the Table button for the values." style="position:absolute;inset:0;width:100%;height:100%;"></canvas></div>
               </div>
               <div role="tabpanel" id="tabpanel-indc-use" aria-labelledby="tab-indc-use" style="display:none;">
-                <p style="font-size:0.875rem;color:var(--gray-36);margin:0 0 1rem;max-width:760px;">Each row shows how consumer AI activity in that industry divides among Work, Personal and Education use. The three use types sum to 100%; no work-activity breakdown is combined with this view.</p>
+                <p style="font-size:0.875rem;color:var(--gray-36);margin:0 0 1rem;max-width:760px;">Each row shows how consumer AI activity in that industry divides among Work, Personal and Learning use. The three use types sum to 100%; no work-activity breakdown is combined with this view.</p>
                 <div id="ict-use-box" style="overflow-x:auto;"></div>
               </div>
               <div role="tabpanel" id="tabpanel-indc-gwa" aria-labelledby="tab-indc-gwa" style="display:none;">
@@ -279,6 +291,10 @@
 
         <div role="tabpanel" id="tabpanel-api" aria-labelledby="tab-api" data-tab-panel="api" style="display:none;">
           <p style="font-size:0.9rem;color:var(--gray-36);margin:0 0 1rem;">API token volume is reported by participating firms and grouped by country and industry. Illustrative data.</p>
+          <div id="api-info" role="note" style="background:#fff;border:1px solid var(--gray-91);border-left:0.375rem solid var(--teal-60);padding:1rem 1.25rem;margin:0 0 1.25rem;box-shadow:var(--shadow-card);">
+            <h3 style="font-size:1rem;color:var(--blue-12);margin:0 0 0.35rem;font-family:var(--font-display);">What do API tokens represent?</h3>
+            <p style="font-size:0.875rem;color:var(--gray-36);margin:0;max-width:760px;">API tokens represent the use of AI to power software applications. [To be completed: definition of a token, how volumes are measured, and what they do and do not cover.]</p>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
             <div style="flex:1 1 440px;" id="c-open" data-cc="1" data-title="Open-source vs proprietary model use" data-sub="Share of API tokens (%), by quarter" data-h="280"></div>
             <div style="flex:1 1 440px;" id="c-origin" data-cc="1" data-title="Region of origin of models used" data-sub="Share of API tokens (%), by quarter" data-h="280"></div>

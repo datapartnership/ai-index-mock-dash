@@ -6,7 +6,7 @@ I18N.add({
   "A quarterly view of consumer AI use and API token volumes across 148 economies, alongside labor-market context.": "按季度呈现148个经济体的消费者AI使用和API词元用量，并附劳动力市场背景。",
   "aggregate and the world. Each indicator has its own chart; 2025 Q1 = 100. These time series show change over time, not ranks.": "汇总值与全球水平。每项指标各有一张图表；2025年第1季度 = 100。这些时间序列反映的是随时间的变化，而非排名。",
   "Top 10 intermediate work activities by share of consumer AI activity": "按占消费者AI活动比例排列的前10项中间工作活动",
-  "Each row shows how consumer AI activity in that industry divides among Work, Personal and Education use. The three use types sum to 100%; no work-activity breakdown is combined with this view.": "每一行显示该行业的消费者AI活动在工作、个人和教育用途之间的分布。三种用途合计为100%；此视图不与工作活动细分合并。",
+  "Each row shows how consumer AI activity in that industry divides among Work, Personal and Learning use. The three use types sum to 100%; no work-activity breakdown is combined with this view.": "每一行显示该行业的消费者AI活动在工作、个人和学习用途之间的分布。三种用途合计为100%；此视图不与工作活动细分合并。",
 
   /* ---- languages ---- */
   "English": "英语", "Portuguese": "葡萄牙语", "Spanish": "西班牙语", "Chichewa": "奇切瓦语", "Other": "其他",
@@ -125,9 +125,10 @@ I18N.add({
 I18N.addPatterns([
   [/^(\d+) activities$/, "$1项活动"],
   [/^(\d+) activity$/, "$1项活动"],
-  [/^(\d+)% of this activity$/, "占该活动的$1%"],
-  [/^(\d+) intermediate work activities \(IWAs\) under this work activity can be reported for each country every quarter; rarer ones are published half-yearly, annually or by region\. Together the work activity makes up (\d+)% of consumer AI activity\.$/,
-    "该工作活动下有$1项中间工作活动（IWA）可每季度为每个国家报告；较少见的活动按半年、按年或按地区发布。该工作活动合计占消费者AI活动的$2%。"],
+  [/^(\d+)% of this activity · region ([\d.]+)%$/, "占该活动的$1% · 区域 $2%"],
+  [/^Regional ([\d.]+)%$/, "区域 $1%"],
+  [/^(\d+) intermediate work activities \(IWAs\) under this work activity can be reported for each country every quarter; rarer ones are published half-yearly, annually or by region\. Together the work activity makes up ([\d.]+)% of consumer AI activity, against a regional benchmark of ([\d.]+)% \((.+)\)\. Each figure below is that activity's share of all consumer AI activity, so the activities add up to (\d+(?:\.\d+)?)%\.$/,
+    "该工作活动下有$1项中间工作活动（IWA）可每季度为每个国家报告；较少见的活动按半年、按年或按地区发布。该工作活动合计占消费者AI活动的$2%，区域基准为$3%（$4）。下方每个数字为该活动占全部消费者AI活动的比例，各活动合计为$5%。"],
   [/^= (\d+)% of the topic's consumer AI activity$/, "= 占该主题消费者AI活动的$1%"],
   [/^(.+): ([\d.]+)% high, ([\d.]+)% medium, ([\d.]+)% low proficiency$/, "$1：高熟练度$2%，中等$3%，低$4%"],
   [/^Weighted average across occupational topics: (.+)$/, "各职业主题加权平均值：$1"],

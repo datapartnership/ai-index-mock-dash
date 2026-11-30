@@ -2,6 +2,24 @@
    Glossary: AI adoption index 人工智能采用指数 · consumer AI use 消费者AI使用 · API token volume API词元用量 · decile 十分位 ·
    illustrative 示意 · mock-up 原型 · intermediate work activity (IWA) 中间工作活动 · general work activity (GWA) 通用工作活动 */
 I18N.add({
+  /* ---- additions: decile heatmaps and work-activity detail ---- */
+  "Heatmaps": "热力图",
+  "Consumer AI use and API token volume deciles": "消费者AI使用与API词元用量十分位",
+  "Each cell counts the countries in a pair of deciles: Consumer AI use across, API token volume up. Decile 1 is the lowest group and decile 10 the highest. Cells on the outlined diagonal have the same decile on both. Hover or focus a cell to list its countries.": "每个单元格统计处于某一对十分位的国家数：横轴为消费者AI使用，纵轴为API词元用量。第1十分位为最低组，第10十分位为最高组。轮廓线对角线上的单元格表示两者十分位相同。悬停或聚焦单元格可列出其中的国家。",
+  "Share of all consumer AI activity (%)": "占全部消费者AI活动的比例（%）",
+  /* ---- additions: regional comparator cards, Comparisons lollipop tab, Ookla comparators ---- */
+  "Comparison views": "比较视图",
+  "Scatter plots": "散点图",
+  "Lollipop charts": "棒棒糖图",
+  "Median internet download speed (Ookla)": "互联网下载速度中位数（Ookla）",
+  "Median internet upload speed (Ookla)": "互联网上传速度中位数（Ookla）",
+  "Median internet download speed (Ookla) (Mbps)": "互联网下载速度中位数（Ookla）（Mbps）",
+  "Median internet upload speed (Ookla) (Mbps)": "互联网上传速度中位数（Ookla）（Mbps）",
+  "median internet download speed (ookla)": "互联网下载速度中位数（Ookla）",
+  "median internet upload speed (ookla)": "互联网上传速度中位数（Ookla）",
+  "World median": "全球中位数",
+  "AI use deciles in the featured countries": "重点国家的AI使用十分位",
+  "Decile": "十分位",
   /* ---- shared chrome ---- */
   "Global AI Adoption Index": "全球人工智能采用指数",
   "Language": "语言",
@@ -45,8 +63,8 @@ I18N.add({
   "ⓘ Noise, sampling and disclosure": "ⓘ 噪声、抽样与披露",
   "A published Index would add calibrated noise to aggregated consumer-activity and API-volume values before assigning countries to deciles. Deciles show broad groups, not precise ranks. Small samples and sensitive cross-tabulations may be suppressed. This mock-up uses invented values and does not implement the production noise or suppression methods.":
     "正式发布的指数会先对汇总后的消费者活动值和 API 用量值加入经校准的噪声，再将各国划分到十分位。十分位反映的是大致分组，而非精确排名。样本量小或敏感的交叉表数据可能会被隐去。本原型使用虚构数值，并未实现正式的噪声处理或数据隐去方法。",
-  "Countries are grouped into ten deciles for the selected indicator. Decile 1 is the lowest group and decile 10 the highest; no exact country rank is shown. Countries outlined in black have a mock profile below; click one to open it.":
-    "各国按所选指标划分为十个十分位。第1十分位为最低组，第10十分位为最高组；不显示各国的精确排名。以黑色轮廓标出的国家在下方有模拟概况，点击即可打开。",
+  "Countries are grouped into ten deciles for the selected indicator. Decile 1 is the lowest group and decile 10 the highest; no exact country rank is shown.":
+    "各国按所选指标划分为十个十分位。第1十分位为最低组，第10十分位为最高组；不显示各国的精确排名。",
   "World map of the selected indicator. The same values are in the .csv download.": "所选指标的世界地图。相同数值见 .csv 下载文件。",
   "Click to open the country profile": "点击打开国别概况",
   "No data ": "无数据",
@@ -74,6 +92,8 @@ I18N.add({
   "Urban population": "城镇人口",
   "Urban population (%)": "城镇人口（%）",
   "Low-resource language index": "低资源语言指数",
+  "Low-resource language index (higher = more resources)": "低资源语言指数（指数越高，资源越多）",
+  "low-resource language index (higher = more resources)": "低资源语言指数（指数越高，资源越多）",
   "Population with smartphones": "拥有智能手机的人口",
   "Population with smartphones (%)": "拥有智能手机的人口（%）",
   "Electrification rate": "电气化率",
@@ -101,6 +121,9 @@ I18N.add({
   "Country indicators by theme": "按主题划分的国别指标",
   "Consumer AI use is estimated from sampled conversations, including small firms using consumer plans. Illustrative data.":
     "消费者AI使用情况根据抽样对话估算，其中包括使用消费者套餐的小型企业。示意数据。",
+  "What do API tokens represent?": "API词元代表什么？",
+  "API tokens represent the use of AI to power software applications. [To be completed: definition of a token, how volumes are measured, and what they do and do not cover.]":
+    "API词元代表使用AI为软件应用提供支持。[待补充：词元的定义、用量的计量方式，以及其涵盖和不涵盖的范围。]",
   "API token volume is reported by participating firms and grouped by country and industry. Illustrative data.":
     "API词元用量由参与的企业报告，并按国家和行业分组。示意数据。",
   "QoQ change in Growth Index": "增长指数环比变化",
@@ -125,16 +148,16 @@ I18N.add({
   "Top languages for queries. Use the Table button for the values.": "查询使用的主要语言。数值请使用“表格”按钮查看。",
   "Share (%)": "占比（%）",
   "Work activities": "工作活动",
-  "Share of consumer AI activity (work, personal and education) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter.":
-    "本季度按 O*NET 工作活动划分的消费者AI活动（工作、个人和教育）占比。每项通用工作活动（GWA）包含若干中间工作活动（IWA）；此处所示的活动可每季度为每个国家报告。",
+  "Share of consumer AI activity (work, personal and learning) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter. Each tile also shows the regional average for comparison.":
+    "本季度按 O*NET 工作活动划分的消费者AI活动（工作、个人和学习）占比。每项通用工作活动（GWA）包含若干中间工作活动（IWA）；此处所示的活动可每季度为每个国家报告。每个方块还显示区域平均值以供比较。",
   "Work activity views": "工作活动视图",
   "By use type": "按使用类型",
   "Top 10 specific activities": "前10项具体活动",
   "Select a tile to see the intermediate work activities inside it. Larger, darker tiles are a bigger share.": "选择一个方块，查看其中的中间工作活动。方块越大、颜色越深，占比越高。",
-  "For each work activity, how consumer AI activity splits between work, personal and education use. Each bar adds to 100%. Activities are listed largest first.":
-    "对于每项工作活动，消费者AI活动在工作、个人和教育用途之间的分布情况。每根条形合计为100%。活动按占比从大到小排列。",
-  "Use type split for each work activity: work, personal and education, as shares of consumer AI activity. Use the Table button for the values.":
-    "各项工作活动的使用类型分布：工作、个人和教育，以占消费者AI活动的比例表示。数值请使用“表格”按钮查看。",
+  "For each work activity, how consumer AI activity splits between work, personal and learning use. Each bar adds to 100%. Activities are listed largest first.":
+    "对于每项工作活动，消费者AI活动在工作、个人和学习用途之间的分布情况。每根条形合计为100%。活动按占比从大到小排列。",
+  "Use type split for each work activity: work, personal and learning, as shares of consumer AI activity. Use the Table button for the values.":
+    "各项工作活动的使用类型分布：工作、个人和学习，以占消费者AI活动的比例表示。数值请使用“表格”按钮查看。",
   "The ten largest intermediate work activities (IWAs) across all work activities, by share of consumer AI activity (%). Shares of work-related consumer AI activity only are published half-yearly.":
     "所有工作活动中最大的十项中间工作活动（IWA），按占消费者AI活动的比例（%）排列。仅与工作相关的消费者AI活动占比按半年发布。",
   "Shown below": "详见下方",
@@ -145,10 +168,10 @@ I18N.add({
   "Other activities in this group (published half-yearly, annually or by region)": "本组其他活动（按半年、按年或按地区发布）",
   "Work (%)": "工作（%）",
   "Personal (%)": "个人（%）",
-  "Education (%)": "教育（%）",
+  "Learning (%)": "学习（%）",
   "Work": "工作",
   "Personal": "个人",
-  "Education": "教育",
+  "Learning": "学习",
 
   /* ---- occupational topics ---- */
   "Occupational topics": "职业主题",
@@ -246,6 +269,8 @@ I18N.addPatterns([
   /* chart/table titles that the engine assembles from parts */
   [/^(.+) \(based on monthly active users\) (.+)$/, "$1（基于月活跃用户）：$2"],
   [/^(Consumer AI use|API token volume) (per resident|per working-age resident|per unit of gross domestic product|relative to GDP per capita)$/, "$1：$2"],
+  [/^Heatmap: number of countries by (Consumer AI use) decile and (API token volume) decile\. Use the Table button for the values\.$/, "热力图：按$1十分位和$2十分位统计的国家数。数值请使用“表格”按钮查看。"],
+  [/^Heatmap: number of countries by (.+) band and (.+) decile\. Use the Table button for the values\.$/, "热力图：按$1区间和$2十分位统计的国家数。数值请使用“表格”按钮查看。"],
   [/^(.+) and (Consumer AI use|API token volume) deciles?\.? ?Use the Table button for the values\.$/, "$1与$2十分位。数值请使用“表格”按钮查看。"],
   [/^(Consumer AI use|API token volume) decile and (.+?)\. Use the Table button for the values\.$/, "$1十分位与$2。数值请使用“表格”按钮查看。"],
   [/^(Consumer AI use|API token volume) decile and (.+)$/, "$1十分位与$2"],
@@ -259,6 +284,16 @@ I18N.addPatterns([
   [/^(.+): decile (\d+)$/, "$1：第$2十分位"],
   [/^(.+)\. 2025 Q1 = 100$/, "$1。2025年第1季度 = 100"],
   [/^(\d{4}) Q([1-4])$/, "$1年第$2季度"],
+  [/^of working-age people use AI monthly\. Regional average \((.+)\): (\d+)%\.$/, "的劳动年龄人口每月使用AI。区域平均值（$1）：$2%。"],
+  [/^the regional level\. (.+) = 1\.0\u00d7; above 1\.0\u00d7 means more tokens per resident than the regional average\.$/, "区域水平。$1 = 1.0\u00d7；高于1.0\u00d7表示人均词元用量高于区域平均水平。"],
+  [/^(.+) in the featured countries$/, "$1：重点国家情况"],
+  [/^Each lollipop is a country; the grey one is the median of all (\d+) countries\.$/, "每根棒棒糖代表一个国家；灰色为全部$1个国家的中位数。"],
+  [/^Decile 1 is the lowest group and decile 10 the highest\. (Consumer AI use (?:per resident|per working-age resident|per unit of gross domestic product|relative to GDP per capita)); (API token volume (?:per resident|per working-age resident|per unit of gross domestic product|relative to GDP per capita))\.$/, "十分位1为最低组，十分位10为最高组。$1；$2。"],
+  [/^(\d+) (country|countries)$/, "$1个国家"],
+  [/^decile (\d+), (.+)$/, "第$1十分位，$2"],
+  [/^(Consumer AI use) decile (\d+), (API token volume) decile (\d+)$/, "$1第$2十分位，$3第$4十分位"],
+  [/^Consumer (\d+)$/, "消费者 $1"],
+  [/^Each cell counts the countries in a band of (.+) \(across\) and an (Consumer AI use|API token volume) decile \(up\), with (Consumer AI use|API token volume) (per resident|per working-age resident|per unit of gross domestic product|relative to GDP per capita)\. Decile 1 is the lowest group and decile 10 the highest\. Hover or focus a cell to list its countries\.$/, "每个单元格统计处于某一$1区间（横轴）和某一$2十分位（纵轴）的国家数，$3按“$4”计。第1十分位为最低组，第10十分位为最高组。悬停或聚焦单元格可列出其中的国家。"],
   [/^General work activity \(GWA\), (.+)$/, "通用工作活动（GWA），$1"],
   [/^(.+) \((.+)\)$/, "$1（$2）"],
   [/^Not available for (.+)\.$/, "$1暂无数据。"]

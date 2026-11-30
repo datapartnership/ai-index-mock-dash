@@ -1,6 +1,21 @@
 /* Simplified Chinese: stakeholder questions page (questions.html).
    Glossary: Index 指数 · supplemental data 补充数据 · Country X X国 · Admin 2 二级行政区（Admin 2） · working-age 劳动年龄 */
 I18N.add({
+  /* ---- additions: Question 1 connection-speed tab, Ookla upload/download, part B heading ---- */
+  "Country X": "X国",
+  "Question 1 views": "问题1视图",
+  "Population to AI use": "从人口到AI使用",
+  "Connection speeds (Ookla)": "连接速度（Ookla）",
+  "What activities within select occupational topics do people use AI for?": "在选定的职业主题中，人们将AI用于哪些活动？",
+  "download and upload speed and latency tiles, fixed and mobile, aggregated to Admin 2 (part b); country medians for the speed comparison": "固定和移动网络的下载与上传速度及延迟图块，汇总至二级行政区（b部分）；国家中位数用于速度对比",
+  "Mbps, latest quarter; mobile and fixed connections shown separately": "单位：Mbps，最新季度；移动和固定网络分别显示",
+  "Ookla Open Data (Speedtest Global Performance), medians across tiles, latest quarter. Values are illustrative.": "Ookla开放数据（Speedtest全球性能），各图块中位数，最新季度。数值为示意。",
+  "Median download speed (Mbps)": "下载速度中位数（Mbps）",
+  "Median upload speed (Mbps)": "上传速度中位数（Mbps）",
+  "Comparison: Ookla regional and world medians": "对比：Ookla区域和全球中位数",
+  "Median speed (Mbps)": "速度中位数（Mbps）",
+  "Regional median": "区域中位数",
+  "World median": "全球中位数",
   /* ---- page chrome and framing ---- */
   "The World Bank conducted a global expert survey of 164 development practitioners and led focus groups and interviews with more than 70 experts from international organizations, including the African Development Bank, Inter-American Development Bank, UNICEF, OECD, and others. Based on these inputs, the Bank has compiled 222 test questions for the Index to answer related to AI policy and investment prioritization. The eight illustrative examples below use a fictional country to combine Index outputs with supplemental datasets.":
     "世界银行对164名发展领域从业者开展了全球专家调查，并与来自非洲开发银行、美洲开发银行、联合国儿童基金会、经合组织等国际组织的70多位专家举行了焦点小组讨论和访谈。基于这些意见，世界银行整理出222个测试问题，供指数回答与AI政策和投资优先事项相关的问题。以下八个示例使用一个虚构国家，说明如何将指数输出与补充数据集结合。",
@@ -140,6 +155,14 @@ I18N.add({
 });
 
 I18N.addPatterns([
+  [/^Download speed: how (.+) compares$/, "下载速度：$1的对比情况"],
+  [/^Upload speed: how (.+) compares$/, "上传速度：$1的对比情况"],
+  [/^Median (download|upload) speed: (.+) against the region and the world$/, function (k, c) { return c + '与区域和全球的' + (k === 'download' ? '下载' : '上传') + '速度中位数对比'; }],
+  [/^(Mobile|Fixed): (.+)$/, function (k, g) { return (k === 'Mobile' ? '移动网络：' : '固定网络：') + g; }],
+  [/^ ?Median (download|upload) speed \(Mbps\): ([\d.]+) Mbps$/, function (k, v) { return (k === 'download' ? '下载' : '上传') + '速度中位数（Mbps）：' + v + ' Mbps'; }],
+  [/^Lollipop chart of median (download|upload) speed in Mbps for mobile and fixed connections: (.+)\.$/, function (k, list) {
+    var seg = list.split('; ').map(function (x) { var m = /^(Mobile|Fixed) (.+) (\d+) Mbps$/.exec(x); return m ? (m[1] === 'Mobile' ? '移动网络' : '固定网络') + ' ' + I18N.t(m[2]) + ' ' + m[3] + ' Mbps' : x; }).join('；');
+    return '棒棒糖图：移动和固定网络的' + (k === 'download' ? '下载' : '上传') + '速度中位数（Mbps）：' + seg + '。'; }],
   [/^Asked by (.+)$/, function (g) { return '提问方：' + g.split(', ').map(function (x) { return I18N.t(x); }).join('、'); }],
   [/^Question (\d+) of (\d+)$/, "第$1个问题，共$2个"],
   [/^District (\d+)$/, "第$1区"],
