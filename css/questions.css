@@ -165,3 +165,5 @@
       .qx-h2 { font-size:1.5rem; line-height:1.85rem; }
       .qx-fitnote { order:3; flex-basis:100%; text-align:left; }
     }
+    .qx-heats { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem; margin-top:1rem; }
+    .qx-heat { position:relative; margin-top:0.75rem; }

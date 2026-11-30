@@ -1330,23 +1330,29 @@ const QX = [
   {
     asked: { Digital: 'UNDP, ADB', Education: 'UNICEF, IDB, World Bank', Labor: 'EBRD' },
     fit: 'combined', g: { cons: 'c', ind: 'c', lang: 'c' }, supp: 'Language data',
-    ask: ['In which languages do people use AI?', 'How does the language of AI activity at work differ by industry, for example agriculture against health?', 'Where inside the country is AI used in regional languages?'],
-    scope: 'Training-data availability is shown as context: it helps explain why a language’s share of AI activity is low, but it is not a measure of use.',
+    ask: ['In which languages do people use AI?', 'How does the language of AI activity at work differ by industry, for example agriculture against health?', 'To what extent is language a barrier: how does AI adoption compare with a country’s ranking on text and audio training data, once connectivity and income are accounted for?', 'Inside a country, is each language used in proportion to the number of people who speak it?', 'Where inside the country is AI used in regional languages?'],
+    scope: 'Training-data availability is a measure of how well AI models can serve a language, not a measure of use. The comparisons show how closely adoption follows it; they do not prove that language causes low adoption.',
     index: [{ k: 'c', t: 'Consumer AI activity by language', d: 'share of consumer AI activity in each language' }, { k: 'c', t: 'Consumer AI activity by language and industry', d: 'work use type, 10 industry groups; needs a new Index cut (part b)' }, { k: 'c', t: 'Consumer AI activity by language and district', d: 'needs a new Index cut (part c)' }],
-    supps: [{ t: 'Low-resource language index (World Bank)', d: 'availability of training data for AI models, by language; in development' }],
+    supps: [{ t: 'Low-resource language index (World Bank)', d: 'text and audio training-data availability for AI models: one ranking per country for each, plus scores by language; in development' }, { t: 'Internet access and income (World Bank)', d: 'the controls for the language gap' }],
     also: [['DHS: native language of respondent', QX_URL.dhslang, 'example variable, Togo MIS 2017'], ['Afrobarometer: language spoken at home', QX_URL.afrolang, 'example variable, Eswatini 2021'], ['CLEAR Global language data', QX_URL.clear, 'compiles census, DHS and Afrobarometer; about 40 countries']],
-    limits: ['Language detection. Language is identified automatically, and detection is weakest for low-resource languages and mixed-language messages, so their shares may be undercounted.', 'Activity is not people: heavy users count many times, so a language’s share of activity is not its share of users.', 'New cuts. The Index page reports language by country only; parts b and c show what language by industry and by district would add. Industry covers the work use type only.', 'Small districts. Cells below the minimum amount of activity are hidden, and these are often where regional languages dominate.', QX_SELECT],
+    limits: ['Language detection. Language is identified automatically, and detection is weakest for low-resource languages and mixed-language messages, so their shares may be undercounted.', 'Activity is not people: heavy users count many times, so a language’s share of activity is not its share of users.', 'New cuts. The Index page reports language by country only; parts b and c show what language by industry and by district would add. Industry covers the work use type only.', 'Small districts. Cells below the minimum amount of activity are hidden, and these are often where regional languages dominate.', 'Causation. Language resources are correlated with income, infrastructure and skills. Controlling for internet access and income narrows the confound but does not remove it, so read the language gap as an association.', 'Home-language shares. Census and DHS coverage is uneven and the categories differ from the Index’s detected languages, so parity ratios are approximate.', QX_SELECT],
     context: ['Prioritize local-language models where there are gaps in use and performance by language.', 'Inform language and inclusion policy, for example by building indigenous-language materials for teachers.'],
     build() {
       const L = ['National language', 'English', 'Regional language A', 'Regional language B', 'Other languages'], LC = [NAVY, RAMP[3], RAMP[2], RAMP[1], T.gray400];
       const c = [74, 14, 7, 2, 3], lr = [55, 98, 12, 4];
       const IN = [['Agriculture, forestry and fishing', [38, 4, 44, 12, 2]], ['Trade, transport, accommodation and food', [72, 8, 15, 4, 1]], ['Public administration', [80, 10, 8, 1, 1]], ['Education', [70, 18, 9, 2, 1]], ['Real estate, professional, scientific, technical and administrative', [66, 26, 6, 1, 1]], ['Financial and insurance activities', [68, 28, 3, 0, 1]], ['Human health and social work', [52, 40, 5, 1, 2]], ['Information and communication', [55, 42, 2, 0, 1]]];
+      const pop = [52, 3, 28, 12, 5], au = [38, 96, 7, 2], pr = c.map((v, i) => Math.round(v / pop[i] * 100) / 100), LD = qxLangData();
+      const parity = { rows: L.map((l, i) => [l, pop[i], c[i], pr[i] + '×', i < 4 ? lr[i] : null, i < 4 ? au[i] : null]),
+        chart: { kind: 'bars', horizontal: true, rowH: 72, labels: L, unit: '%', max: 90, series: [{ name: 'Share of population (home language)', color: 'supp', data: pop }, { name: 'Share of consumer AI activity', color: 'consumer', data: c }],
+          title: `Who speaks each language and how much of the AI activity is in it, in ${CX}`, sub: 'Share of population by home language against share of consumer AI activity (%), latest quarter', src: 'Census or DHS home-language shares (approximate); Index: consumer AI activity by language. Values are illustrative.', alt: `Grouped bar chart for ${CX}: share of the population and share of consumer AI activity for each language.` } };
+      const tiles = [{ v: String(LD.cx.rank.text), l: `text training-data ranking, of ${LD.N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' }, { v: String(LD.cx.rank.audio), l: `audio training-data ranking, of ${LD.N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' },
+        { v: LD.cx.gap + '%', l: 'consumer AI use compared with what internet access and income predict', s: 'Index and World Bank indicators', k: 'c' }, { v: pr[2] + '×', l: 'Regional language A: share of AI activity relative to share of population', s: 'Index and census or DHS', k: 'c' }];
       const loc = IN.map(x => x[1][2] + x[1][3]), en = IN.map(x => x[1][1]);
       const li = loc.indexOf(Math.max.apply(null, loc)), ei2 = en.indexOf(Math.max.apply(null, en));
       const M = QX_D1.map((d, i) => ({ n: d.n, r: d.r, c: d.c, s: QX_LM.s[i], l: QX_LM.l[i] })), hi = M.filter(d => d.s != null && d.s >= 40), hid = M.filter(d => d.s == null);
       const nm = a => { const ids = a.map(d => d.n.replace('District ', '')); return a.length === 1 ? a[0].n : 'Districts ' + ids.slice(0, -1).join(', ') + ' and ' + ids[ids.length - 1]; };
       return {
-        title: `Which languages do people in ${CX} use with AI, and how does that differ by industry and across the country?`,
+        title: `Which languages do people in ${CX} use with AI, how does that differ by industry and across the country, and is language a barrier to adoption?`,
         subA: 'Language of consumer AI activity',
         chart: { kind: 'bars', horizontal: true, rowH: 42, labels: L, unit: '%', max: qxNice([c], 10, 1.2), series: [{ name: 'Share of consumer AI activity (%)', color: 'consumer', data: c }],
           title: `Language of consumer AI activity in ${CX}`, sub: 'Share of consumer AI activity (%), latest quarter', src: 'Index: consumer AI activity by language. Values are illustrative.', alt: `Bar chart for ${CX}: share of consumer AI activity in each language.` },
@@ -1355,8 +1361,7 @@ const QX = [
         chart2: { kind: 'bars', horizontal: true, stacked: true, labels: IN.map(x => x[0]), unit: '%', max: 100, noEnd: true, series: L.map((l, k) => ({ name: l, color: LC[k], data: IN.map(x => x[1][k]) })),
           title: `Language of work-related consumer AI activity in ${CX}, by industry`, sub: 'Share of each industry’s work-related consumer AI activity (%); each bar adds to 100', src: 'Index: consumer AI activity by language and industry, work use type (needs a new Index cut). Values are illustrative.', alt: `Stacked bar chart for ${CX}: language mix of work-related consumer AI activity in eight industries.` },
         note2: { head: `${IN[li][0]} runs most in regional languages; ${lcs(IN[ei2][0])} most in English`, text: [`In ${lcs(IN[li][0])}, ${loc[li]}% of work-related consumer AI activity is in regional languages, against ${loc[ei2]}% in ${lcs(IN[ei2][0])}, where English accounts for ${en[ei2]}%. In health, English accounts for ${en[6]}%.`, 'Legal work sits inside professional services in the Index’s ten industry groups; the Legal occupational topic would isolate it.'] },
-        tilesHd: 'Barrier: training data available for each language',
-        tiles: L.slice(0, 4).map((l, i) => ({ v: String(lr[i]), l: `${l}: training data availability score (0 to 100)`, s: 'World Bank low-resource language index (in development)', k: 's' })),
+        parity, tiles,
         lmap: { map: M, src: 'Index: consumer AI activity by language and district (needs a new Index cut). Values are illustrative.',
           note: { head: `Regional languages carry 40% or more of AI activity in ${hi.length} districts`, text: [`In ${nm(hi)}, 40% or more of AI activity is in a regional language: Regional language A in the north and west, Regional language B in the south.`, `${nm(hid)} ${hid.length > 1 ? 'are' : 'is'} hidden for too little activity; small rural districts are often where regional languages dominate.`] } }
       };
@@ -1521,9 +1526,9 @@ const qxPtLabels = { id: 'qxPtLab', afterDatasetsDraw(ch, a, o) {
 function qxScatCfg(c, narrow) {
   const sized = c.pts.some(p => p.r);
   return { type: 'scatter', plugins: [qxPtLabels],
-    data: { datasets: [{ label: c.title, data: c.pts, pointBackgroundColor: c.pts.map(p => p.c), pointBorderColor: sized ? '#fff' : INK, pointBorderWidth: sized ? 1.5 : 0.75, pointRadius: sized ? c.pts.map(p => narrow ? p.r * 0.7 : p.r) : (narrow ? 5 : 6.5), pointHoverRadius: sized ? c.pts.map(p => p.r + 2) : 8 }] },
+    data: { datasets: [{ label: c.title, data: c.pts, pointBackgroundColor: c.pts.map(p => p.c), pointBorderColor: sized ? '#fff' : INK, pointBorderWidth: sized ? 1.5 : 0.75, pointRadius: sized ? c.pts.map(p => narrow ? p.r * 0.7 : p.r) : (narrow ? 5 : 6.5), pointHoverRadius: sized ? c.pts.map(p => p.r + 2) : 8 }].concat(c.line ? [{ type: 'line', label: 'Linear fit', data: c.line, borderColor: INK, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0, fill: false, tension: 0 }] : []) },
     options: { layout: { padding: { top: 8, right: 12 } },
-      plugins: { legend: { display: false }, qxPtLab: { on: sized && !narrow }, tooltip: { callbacks: { label: t => c.tip ? c.tip(t.raw) : ` ${t.raw.n}: ${t.raw.x} Mbps, ${t.raw.y} per 100 people` } } },
+      plugins: { legend: { display: false }, qxPtLab: { on: sized && !narrow }, tooltip: { filter: t => t.datasetIndex === 0, callbacks: { label: t => c.tip ? c.tip(t.raw) : ` ${t.raw.n}: ${t.raw.x} Mbps, ${t.raw.y} per 100 people` } } },
       scales: { x: { beginAtZero: c.xmin == null, min: c.xmin, max: c.xmax, title: { display: true, text: c.xl, font: { weight: '600' } } }, y: { beginAtZero: true, title: { display: true, text: c.yl, font: { weight: '600' } } } } } };
 }
 // hex map of illustrative districts, coloured by speed band x AI-use band
@@ -1568,6 +1573,94 @@ function qxSubnat(sub) {
         <div style="flex:1.3 1 300px;min-width:0;"><div class="qx-cv" style="height:320px;"><canvas id="qx-canvas3" role="img" aria-label="${esc(sub.scat.alt)}"></canvas></div></div></div><p class="qx-csrc"><b>Source:</b> ${esc(sub.scat.src)}</p>${tbl}</div>${qxRead(sub.note)}</div>
       <div class="qx-join"><b>How the data line up.</b> <span><b>Ookla to districts:</b> tiles are assigned to Admin 2 boundaries and averaged, weighted by population from WorldPop or the census rather than by number of tests.</span> <span><b>Index to districts:</b> requires the Index to report consumer use by Admin 2, with the same minimum-activity rule, so small districts drop out.</span> <span><b>Denominator:</b> Admin 2 population from the census or WorldPop.</span></div>`;
 }
+// ---- Question 6, part c: is language a barrier? Illustrative country data, computed once.
+// Each country gets a text and an audio training-data ranking (1 = most data); consumer AI use and API tokens are built from the same
+// scores as the Index mock, with a modest independent language effect so the output shows what a real result would look like.
+let qxLang = 'text', qxLD = null, qxHeatCfg = {};
+function qxLangData() {
+  if (qxLD) return qxLD;
+  const names = topojson.feature(WORLD, WORLD.objects.countries).features.map(f => f.properties.name).filter((n, i, a) => !SKIP.includes(n) && !NO_DATA.includes(n) && a.indexOf(n) === i);
+  const N = names.length, cl = v => Math.min(1, Math.max(0, v));
+  const res = { text: {}, audio: {} }, raw = { consumer: {}, api: {} }, X = [];
+  names.forEach(n => {
+    const s = score(n); res.text[n] = cl(0.6 * s + 0.4 * h(n + 'text')); res.audio[n] = cl(0.45 * s + 0.55 * h(n + 'audio'));
+    const eff = 0.6 * (res.text[n] - 0.5) + 0.4 * (res.audio[n] - 0.5);
+    raw.consumer[n] = indValue(n, 'consumer', 'pop') * Math.exp(2.2 * eff); raw.api[n] = indValue(n, 'api', 'pop') * Math.exp(1.5 * eff);
+    X.push([1, corValue(n, COR[0]), 100 * (s + 0.2 * (h(n + 'inc') - 0.5))]);   // controls: internet access and an income proxy
+  });
+  // ordinary least squares of ln(consumer AI use) on internet access and income; the residual is "use relative to what those predict"
+  const y = names.map(n => Math.log(raw.consumer[n])), M = [0, 1, 2].map(i => [0, 1, 2].map(j => d3.sum(X, r => r[i] * r[j])).concat(d3.sum(X, (r, k) => r[i] * y[k])));
+  for (let i = 0; i < 3; i++) { let p = i; for (let r = i + 1; r < 3; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]];
+    for (let r = 0; r < 3; r++) if (r !== i) { const f = M[r][i] / M[i][i]; for (let c = i; c < 4; c++) M[r][c] -= f * M[i][c]; } }
+  const beta = M.map((r, i) => r[3] / r[i]), gap = {};
+  names.forEach((n, k) => { gap[n] = Math.round((Math.exp(y[k] - d3.sum(beta, (b, i) => b * X[k][i])) - 1) * 1000) / 10; });
+  const rank = {}, dec = {}, fit = {};
+  ['text', 'audio'].forEach(m => {
+    rank[m] = {}; names.slice().sort((a, b) => res[m][b] - res[m][a] || (a < b ? -1 : 1)).forEach((n, i) => { rank[m][n] = i + 1; });
+    dec[m] = indicatorDeciles(res[m]);
+    const pts = names.map(n => ({ x: rank[m][n], y: gap[n], n })), f = fitLinear(pts);
+    fit[m] = Object.assign(f, { slope: f.r * d3.deviation(pts, p => p.y) / d3.deviation(pts, p => p.x) });
+  });
+  const adoptDec = { consumer: indicatorDeciles(raw.consumer), api: indicatorDeciles(raw.api) };
+  // Country X is fictitious: fixed positions (text rank 112 and audio rank 130 of 148, rescaled to the number of economies)
+  const cx = { rank: { text: Math.round(N * 112 / 148), audio: Math.round(N * 130 / 148) }, gap: -18, adopt: { consumer: 3, api: 3 } };
+  cx.dec = { text: 1 + Math.floor((N - cx.rank.text) / N * 10), audio: 1 + Math.floor((N - cx.rank.audio) / N * 10) };
+  return (qxLD = { names, N, rank, dec, adoptDec, gap, fit, cx });
+}
+const qxHeatLab = { text: 'Text training data', audio: 'Audio training data' };
+// 10 x 10 count heatmap: resource decile across, adoption decile up; hover lists the countries (see attachHeatTip). Country X's cell is outlined
+function qxHeat(id, ind, mode) {
+  const D = qxLangData(), L = 44, Tp = 8, cw = 36, ch = 30, W = L + 10 * cw + 8, H = Tp + 10 * ch + 52, col = MCOL[ind], ramp = d3.interpolateRgb('#f4f6fa', col);
+  const cnt = d3.range(10).map(() => new Array(10).fill(0)), who = d3.range(10).map(() => d3.range(10).map(() => []));
+  D.names.forEach(n => { const x = D.dec[mode][n] - 1, yy = D.adoptDec[ind][n] - 1; cnt[yy][x]++; who[yy][x].push(n === 'United States of America' ? 'United States' : n); });
+  const mx = Math.max(1, ...cnt.map(r => Math.max(...r))), cxX = D.cx.dec[mode] - 1, cxY = D.cx.adopt[ind] - 1;
+  let g = '';
+  cnt.forEach((row, yi) => row.forEach((n, xi) => { const x = L + xi * cw, y = Tp + (9 - yi) * ch, f = n ? ramp(0.18 + 0.82 * n / mx) : '#fff', me = xi === cxX && yi === cxY;
+    g += `<rect class="heat-cell" data-d="${yi}" data-b="${xi}" ${n ? 'tabindex="0"' : ''} x="${x}" y="${y}" width="${cw - 2}" height="${ch - 2}" fill="${f}" stroke="${me ? ORANGE : n ? 'none' : T.gray200}" stroke-width="${me ? 3 : 1}"></rect>`;
+    if (n) g += `<text x="${x + cw / 2 - 1}" y="${y + ch / 2 + 3}" text-anchor="middle" font-size="11" font-weight="600" fill="${inkOn(f)}" pointer-events="none">${n}</text>`; }));
+  d3.range(10).forEach(i => { g += `<text x="${L - 8}" y="${Tp + (9 - i) * ch + ch / 2 + 3}" text-anchor="end" font-size="11" fill="${T.gray600}">${i + 1}</text><text x="${L + i * cw + cw / 2 - 1}" y="${Tp + 10 * ch + 14}" text-anchor="middle" font-size="11" fill="${T.gray600}">${i + 1}</text>`; });
+  g += `<text x="${L + 5 * cw}" y="${Tp + 10 * ch + 38}" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}">${qxHeatLab[mode]} (decile; 10 = most data)</text>`;
+  g += `<text transform="translate(12 ${Tp + 5 * ch}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="${col}">${esc(IND[ind])} (decile)</text>`;
+  qxHeatCfg[id] = { who, head: (d, b) => `${qxHeatLab[mode].toLowerCase()} decile ${b + 1}, ${IND[ind]} decile ${d + 1}` };
+  const tbl = `<details class="qx-det"><summary>Show the values</summary><table style="${sTableBase}"><thead><tr><th style="${sTh}">${esc(IND[ind])} decile</th>${d3.range(10).map(i => `<th style="${sThEnd}">${i + 1}</th>`).join('')}</tr></thead><tbody>${cnt.map((r, yi) => [yi + 1, r]).reverse().map(([d, r]) => `<tr><td style="${sTd}">${d}</td>${r.map(n => `<td style="${sTdEnd}">${n}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+  return `<div class="qx-chartbox"><div class="qx-ct">${esc(IND[ind])} and ${qxHeatLab[mode].toLowerCase()}</div><div class="qx-cs">Number of countries in each pair of deciles. Hover or focus a cell to list its countries. The orange outline marks ${CX}.</div>
+    <div class="qx-heat" id="${id}"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Heatmap: number of countries by ${esc(qxHeatLab[mode].toLowerCase())} decile and ${esc(IND[ind])} decile.">${g}</svg></div>${tbl}</div>`;
+}
+// scatter: adoption relative to what internet access and income predict, against the training-data ranking
+function qxLangScat() {
+  const D = qxLangData(), m = qxLang, f = D.fit[m];
+  const pts = D.names.map(n => ({ x: D.rank[m][n], y: D.gap[n], n, r: 4, c: MCOL.consumer + 'AA' })).concat([{ x: D.cx.rank[m], y: D.cx.gap, n: CX, s: CX, r: 8, c: ORANGE }]);
+  return { kind: 'scatter', h: 420, pts, line: f.line, xmin: 0, xmax: D.N + 4, xl: `${qxHeatLab[m]} ranking (1 = most data; ${D.N} economies)`, yl: 'Consumer AI use relative to expected (%)',
+    tip: p => ` ${p.n}: rank ${p.x}, ${p.y > 0 ? '+' : ''}${p.y}% against expected` };
+}
+function qxBarrier(b) {
+  const D = qxLangData(), m = qxLang, o = m === 'text' ? 'audio' : 'text', f = D.fit[m], fo = D.fit[o], per10 = Math.abs(f.slope * 10).toFixed(1), dir = f.slope < 0 ? 'below' : 'above';
+  const tog = `<div class="qx-tg" role="group" aria-label="Training-data measure">${['text', 'audio'].map(k => `<button type="button" class="qx-tgb" data-qx-lt="${k}" aria-pressed="${m === k}">${qxHeatLab[k]}</button>`).join('')}</div>`;
+  const rows = b.parity.rows.map(r => `<tr><td style="${sTd}">${esc(r[0])}</td><td style="${sTdEnd}">${r[1]}%</td><td style="${sTdEnd}">${r[2]}%</td><td style="${sTdEnd}"><b>${r[3]}</b></td><td style="${sTdEnd}">${r[4] == null ? 'n/a' : r[4]}</td><td style="${sTdEnd}">${r[5] == null ? 'n/a' : r[5]}</td></tr>`).join('');
+  const tbl = `<table style="${sTableBase}"><thead><tr><th style="${sTh}">Language</th><th style="${sThEnd}">Share of population (home language)</th><th style="${sThEnd}">Share of consumer AI activity</th><th style="${sThEnd}">Parity ratio</th><th style="${sThEnd}">Text score (0 to 100)</th><th style="${sThEnd}">Audio score (0 to 100)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const ptRows = D.names.slice().sort((a, c) => D.rank[m][a] - D.rank[m][c]).map(n => `<tr><td style="${sTd}">${esc(I18N.t(n))}</td><td style="${sTdEnd}">${D.rank[m][n]}</td><td style="${sTdEnd}">${D.gap[n] > 0 ? '+' : ''}${D.gap[n]}%</td></tr>`).join('');
+  return `
+    <div class="qx-sub"><span class="qx-subn">c</span>Is language a barrier to AI adoption?</div>
+    <div class="qx-answer">
+      ${qxTiles(b.tiles, `${CX} at a glance`)}
+      <h5 class="qx-tl">1. Across countries: AI adoption against training data for each language</h5>
+      <p class="qx-nu">Countries are ranked on how much text and audio training data exists for their languages. Each cell counts the countries in a pair of deciles. If language held back adoption, the counts would run from the bottom left to the top right.</p>
+      ${tog}
+      <div class="qx-heats">${qxHeat('qx-heat-c', 'consumer', m)}${qxHeat('qx-heat-a', 'api', m)}</div>
+      <p class="qx-nu"><b>Text and audio.</b> Text rank explains ${(f.r2 * 100).toFixed(0)}% of the variation in adoption beyond connectivity and income, and audio rank ${(fo.r2 * 100).toFixed(0)}%. ${m === 'text' ? (f.r2 >= fo.r2 ? 'Text is the stronger link here.' : 'Audio is the stronger link here: voice is the likelier bottleneck.') : (f.r2 >= fo.r2 ? 'Audio is the stronger link here: voice is the likelier bottleneck.' : 'Text is the stronger link here.')}</p>
+      <h5 class="qx-tl">2. Holding connectivity and income constant: the language gap</h5>
+      <div class="qx-chartbox"><div class="qx-ct">AI use relative to what internet access and income predict, against the ${qxHeatLab[m].toLowerCase()} ranking</div><div class="qx-cs">One dot per country. Linear fit: R² = ${fmt2(f.r2)}, r = ${fmt2(f.r)}, n = ${D.N}. Dots below zero use AI less than comparable countries.</div>
+        <div class="qx-cv" style="height:420px;"><canvas id="qx-canvas11" role="img" aria-label="Scatter plot: consumer AI use relative to what internet access and income predict, against the ${esc(qxHeatLab[m].toLowerCase())} ranking, one dot per country."></canvas></div>
+        <div class="qx-leg"><span><span class="qx-sq" style="width:12px;height:12px;background:${MCOL.consumer};"></span>Countries</span><span><span class="qx-sq" style="width:12px;height:12px;background:${ORANGE};"></span>${esc(CX)}</span><span>Dashed line: linear fit</span></div>
+        <p class="qx-csrc"><b>Source:</b> Index: consumer AI activity per resident; World Bank low-resource language index (in development); World Bank internet access and income. Values are illustrative.</p>
+        <details class="qx-det"><summary>Show the values</summary><div style="max-height:18rem;overflow:auto;"><table style="${sTableBase}"><thead><tr><th style="${sTh}">Country</th><th style="${sThEnd}">${qxHeatLab[m]} rank</th><th style="${sThEnd}">AI use against expected</th></tr></thead><tbody>${ptRows}</tbody></table></div></details></div>
+      <p class="qx-nu"><b>How to read it.</b> Among countries with similar internet access and income, each 10 places further down the ${m} ranking goes with consumer AI use about ${per10}% ${dir} what those two factors predict. This is an association, not a causal estimate: a country’s language resources can also reflect its wider digital ecosystem.</p>
+      <h5 class="qx-tl">3. Inside ${CX}: is each language used in proportion to its speakers?</h5>
+      ${qxChartBox(b.parity.chart, 'qx-canvas12')}
+      <div class="qx-chartbox" style="margin-top:1rem;"><div class="qx-ct">Parity ratio and training data, by language</div><div class="qx-cs">Parity ratio = share of consumer AI activity divided by share of the population who speak the language at home. Below 1 means the language is used less than its number of speakers suggests.</div>${tbl}<p class="qx-csrc"><b>Source:</b> Index: consumer AI activity by language; census or DHS home-language shares (approximate, and not available in every country); World Bank low-resource language index. Values are illustrative.</p></div>
+      <p class="qx-nu"><b>How to read it.</b> Everyone in this comparison has the same network and prices, so a low parity ratio for a low-resource language is the clearest sign that language is holding use back. Caveats: activity is not people, and language detection is weakest for low-resource languages, which understates their shares.</p>
+    </div>`;
+}
 function qxTable(c) {
   const head = `<th style="${sTh}"></th>` + c.series.map(s => `<th style="${sThEnd}">${esc(s.name)}</th>`).join('');
   const rows = c.labels.map((l, i) => `<tr><td style="${sTd}">${esc(l)}</td>${c.series.map(s => `<td style="${sTdEnd}">${s.data[i] == null ? 'n/a' : s.data[i] + c.unit}</td>`).join('')}</tr>`).join('');
@@ -1608,7 +1701,7 @@ function qxBody(i) {
       <div class="qx-answer">${qxChartBox(b.D, 'qx-canvas6')}${qxRead(b.noteD)}</div>
 `;
   } else {
-    step3 = b.chart2 ? `<div class="qx-sub"><span class="qx-subn">a</span>${esc(b.subA)}</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div><div class="qx-sub"><span class="qx-subn">b</span>${esc(b.subB)}</div><div class="qx-answer">${qxChartBox(b.chart2, 'qx-canvas2')}${qxRead(b.note2)}</div>${b.chart3 ? `<div class="qx-sub"><span class="qx-subn">c</span>${esc(b.subC)}</div><div class="qx-answer">${qxChartBox(b.chart3, 'qx-canvas8')}${qxRead(b.note3)}</div>` : ''}${qxTiles(b.tiles, b.tilesHd)}${b.lmap ? `<div class="qx-sub"><span class="qx-subn">c</span>Where consumer AI activity uses regional languages, if the Index reports language by district</div><div class="qx-answer">${qxLangMap(b.lmap)}${qxRead(b.lmap.note)}</div>` : ''}`
+    step3 = b.chart2 ? `<div class="qx-sub"><span class="qx-subn">a</span>${esc(b.subA)}</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div><div class="qx-sub"><span class="qx-subn">b</span>${esc(b.subB)}</div><div class="qx-answer">${qxChartBox(b.chart2, 'qx-canvas2')}${qxRead(b.note2)}</div>${b.chart3 ? `<div class="qx-sub"><span class="qx-subn">c</span>${esc(b.subC)}</div><div class="qx-answer">${qxChartBox(b.chart3, 'qx-canvas8')}${qxRead(b.note3)}</div>` : ''}${qxTiles(b.tiles, b.tilesHd)}${b.parity ? qxBarrier(b) : ''}${b.lmap ? `<div class="qx-sub"><span class="qx-subn">${b.parity ? 'd' : 'c'}</span>Where consumer AI activity uses regional languages, if the Index reports language by district</div><div class="qx-answer">${qxLangMap(b.lmap)}${qxRead(b.lmap.note)}</div>` : ''}`
       : b.sub ? `<div class="qx-tg" role="group" aria-label="Question 1 views"><button type="button" class="qx-tgb" data-qx-tab="0" aria-pressed="${qxTab === 0}">Population to AI use</button><button type="button" class="qx-tgb" data-qx-tab="1" aria-pressed="${qxTab === 1}">Connection speeds (Ookla)</button></div>` + (qxTab === 1
         ? `<div class="qx-sub"><span class="qx-subn">a</span>Download speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.dl, 'qx-canvas9')}</div><div class="qx-sub"><span class="qx-subn">b</span>Upload speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.ul, 'qx-canvas10')}</div>`
         : `<div class="qx-sub"><span class="qx-subn">a</span>Where the gap is: from population to AI use</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div>${qxTiles(b.tiles)}${qxSubnat(b.sub)}`)
@@ -1667,7 +1760,7 @@ function qxRender(root) {
   if (qxSel < 0) return;
   const q = QX[qxSel], b = q.build();
   const mk = (id, cc) => { const cv = root.querySelector('#' + id); if (!cv) return; const narrow = cv.parentElement.clientWidth < 520; qxCharts.push(new Chart(cv, I18N.chart(cc.kind === 'line' ? qxLineCfg(cc, narrow) : cc.kind === 'scatter' ? qxScatCfg(cc, narrow) : cc.kind === 'lollipop' ? qxLolliCfg(cc, narrow) : qxBarCfg(cc, narrow)))); };
-  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { if (qxTab === 1 && b.speed) { mk('qx-canvas9', b.speed.dl); mk('qx-canvas10', b.speed.ul); } else mk('qx-canvas', b.chart); if (b.sub && qxTab !== 1) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.chart3) mk('qx-canvas8', b.chart3); }
+  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { if (qxTab === 1 && b.speed) { mk('qx-canvas9', b.speed.dl); mk('qx-canvas10', b.speed.ul); } else mk('qx-canvas', b.chart); if (b.sub && qxTab !== 1) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.parity) { mk('qx-canvas11', qxLangScat()); mk('qx-canvas12', b.parity.chart); root.querySelectorAll('.qx-heat').forEach(el => { const c = qxHeatCfg[el.id]; if (c) attachHeatTip(el, c.who, c.head); }); } if (b.chart3) mk('qx-canvas8', b.chart3); }
 }
 function qxOpen(root, i) {
   qxSel = i; qxRender(root);
@@ -1677,6 +1770,8 @@ function initQx(root) {
   root.querySelector('#qx-matrix').addEventListener('click', ev => {
     const t = ev.target.closest('[data-qx-occ]');
     if (t) { qxOcc = +t.dataset.qxOcc; qxRender(root); const nb = root.querySelector('[data-qx-occ="' + qxOcc + '"]'); if (nb) nb.focus(); return; }
+    const lt = ev.target.closest('[data-qx-lt]');
+    if (lt) { qxLang = lt.dataset.qxLt; qxRender(root); const nb = root.querySelector('[data-qx-lt="' + qxLang + '"]'); if (nb) nb.focus(); return; }
     const tb = ev.target.closest('[data-qx-tab]');
     if (tb) { qxTab = +tb.dataset.qxTab; qxRender(root); const nb = root.querySelector('[data-qx-tab="' + qxTab + '"]'); if (nb) nb.focus(); return; }
     const g = ev.target.closest('[data-qx-go]');
