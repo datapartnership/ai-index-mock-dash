@@ -1117,11 +1117,6 @@ const QX_COLS = [   // columns of the overview matrix
   ['cons', 'Consumer AI use', 0], ['api', 'API token volume', 0],
   ['use', 'Use type', 1], ['act', 'Work activity', 1], ['occ', 'Occupational topic', 1], ['ind', 'Industry', 1], ['prof', 'Proficiency', 1], ['lang', 'Language', 1], ['mod', 'API model type', 1]
 ];
-const QX_FIT = {
-  direct: ['Direct fit', 'Most of the answer sits in the Index itself; supplemental data adds context.'],
-  combined: ['Needs supplemental data', 'The Index shows the pattern; supplemental data is needed to explain it or act on it.'],
-  context: ['Context only', 'The Index informs one side of the question; the rest needs other evidence.']
-};
 const QX_W3 = {
   cards: [
     { n: 'LinkedIn', tag: 'Partnership data', links: [['OECD.AI definitions', 'https://oecd.ai/en/linkedin']],
@@ -1186,8 +1181,7 @@ const QX_BIV = [['#e4e6e9', '#b3b8bf', '#7d848e'], ['#b5cbe6', '#8ba4c4', '#5f78
 const QX = [
   // 1 ---------------------------------------------------------------
   {
-    asked: { Digital: 'IDB, IDB Invest', Education: 'OECD, World Bank', Labor: 'World Bank, IDB, IDB Invest' },
-    fit: 'combined', g: { cons: 'c' }, supp: 'Connectivity',
+    g: { cons: 'c' }, supp: 'Connectivity',
     ask: ['Is AI use low because few people are online, or because people who are online do not use it?', 'For people who are not online, is the gap network coverage, or getting people who are covered online?', 'Among people who are covered, is the barrier the cost of data, devices or electricity?', 'If district-level Index data become available: in which districts are both connection quality and AI use low?'],
     scope: 'The Index measures use, not infrastructure. Here infrastructure means network coverage and quality, the cost of data, devices and electricity, each measured by a supplemental dataset.',
     index: [{ k: 'c', t: 'Consumer AI use', d: 'share of the working-age population using AI monthly; also per internet user' }, { k: 'c', t: 'Consumer AI use by Admin 2 district', d: 'prospective; part b' }],
@@ -1229,8 +1223,7 @@ const QX = [
   },
   // 2 ---------------------------------------------------------------
   {
-    asked: { Education: 'UNICEF, World Bank, OECD' },
-    fit: 'combined', g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Teaching workforce',
+    g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Teaching workforce',
     ask: ['How has teaching’s share of work-related consumer AI activity changed, and how does it compare with the regional and OECD aggregates?', 'Within teaching, which activities does AI support, and at what proficiency are teaching requests overall?', 'Where Country X took part in TALIS 2024, what share of teachers report using AI?'],
     scope: 'Part a uses the Index occupational topic for teaching, which follows ISCO-08 (group 23). Part b uses broad O*NET general work activities (GWAs), not more granular IWAs, to reduce small occupation-level cross-tabs. Activity where a student is being taught falls under the Education use type and is excluded.',
     index: [{ k: 'c', t: 'Use type: Work', d: 'work-related consumer AI activity' }, { k: 'c', t: 'Occupational topic: Teaching', d: 'follows ISCO-08 group 23' }, { k: 'c', t: 'Regional and OECD aggregates', d: 'the same measure, pooled across countries' }, { k: 'c', t: 'Teaching-related GWAs', d: 'broad O*NET general work activities; publication depends on sample size' }, { k: 'c', t: 'Proficiency', d: 'estimated level of expertise, from the wording of the request: low, medium or high' }],
@@ -1261,8 +1254,7 @@ const QX = [
   },
   // 3 ---------------------------------------------------------------
   {
-    asked: { Education: 'World Bank, ADB', Labor: 'UNICEF' },
-    fit: 'combined', g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Labour and skills', worked: true,
+    g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Labour and skills', worked: true,
     ask: ['In which occupations is AI moving into work fastest?', 'Within those occupations, which work activities does AI support, and at what proficiency are the occupation’s requests?', 'In the job market, which skills are employers requesting less, which more, and which are new?', 'Which fields are people getting certified in, AI and otherwise, and how is that shifting?'],
     index: [{ k: 'c', t: 'Use type: Work', d: 'work-related consumer AI activity' }, { k: 'c', t: 'Occupational topic', d: '15 topics that follow ISCO-08 occupation groups' }, { k: 'c', t: 'Work activity', d: 'broad O*NET general work activities (GWAs); no occupation-by-IWA breakdown' }, { k: 'c', t: 'Proficiency', d: 'estimated level of expertise, from the wording of the request: low, medium or high' }],
     limits: ['What people can do without AI. The Index shows what they ask AI to do, not their underlying skill.', 'Activity is not people: heavy users and automated agents count many times, so a growing share can reflect a few intensive users.', 'Who posts and who certifies. Online job postings over-represent formal, urban jobs; platform learners are not the workforce; certifications listed on LinkedIn are self-reported.', 'Cause. A skill falling in postings can reflect the business cycle or other shifts in demand, not AI: compare with other skills over the same period before attributing a change to AI.', QX_MIN],
@@ -1302,8 +1294,7 @@ const QX = [
   },
   // 4 ---------------------------------------------------------------
   {
-    asked: { Digital: 'CAF, IDB, IDB Invest', Education: 'UNICEF' },
-    fit: 'combined', g: { cons: 'c', api: 'a', ind: 'b', mod: 'a' }, supp: 'Developers and firm surveys',
+    g: { cons: 'c', api: 'a', ind: 'b', mod: 'a' }, supp: 'Developers and firm surveys',
     ask: ['In which industries is AI being built into products and workflows through the API, and how does that compare with consumer AI activity at work in the same industries?', 'Do API users build on open-source or proprietary models, and from which regions?', 'How large is the developer base, and what do firm surveys say about firms’ own AI use?'],
     scope: 'The Index sees API token volumes reported by coalition firms, by country and industry. A client can be a large firm, a small business or an individual developer, and the Index cannot tell them apart, so API use measures building with AI, not enterprise adoption.',
     index: [{ k: 'c', t: 'Consumer AI use at work by industry', d: '10 industry groups, work use type' }, { k: 'a', t: 'API token volume by industry', d: 'share of API tokens, 10 industry groups' }, { k: 'a', t: 'Open-source vs proprietary model use', d: 'share of API tokens' }, { k: 'a', t: 'Region of origin of models used', d: 'share of API tokens' }],
@@ -1328,35 +1319,34 @@ const QX = [
   },
   // 6 ---------------------------------------------------------------
   {
-    asked: { Digital: 'UNDP, ADB', Education: 'UNICEF, IDB, World Bank', Labor: 'EBRD' },
-    fit: 'combined', g: { cons: 'c', ind: 'c', lang: 'c' }, supp: 'Language data',
-    ask: ['In which languages do people use AI?', 'How does the language of AI activity at work differ by industry, for example agriculture against health?', 'To what extent is language a barrier: how does AI adoption compare with a country’s ranking on text and audio training data, once connectivity and income are accounted for?', 'Inside a country, is each language used in proportion to the number of people who speak it?', 'Where inside the country is AI used in regional languages?'],
-    scope: 'Training-data availability is a measure of how well AI models can serve a language, not a measure of use. The comparisons show how closely adoption follows it; they do not prove that language causes low adoption.',
+    g: { cons: 'c', ind: 'c', lang: 'c' }, supp: 'Language data',
+    ask: ['In which languages do people use AI, and how does that differ by industry and district?', 'Is language a barrier: is AI use lower in countries with less training data, once internet access and income are accounted for?', 'Inside a country, is each language used in proportion to the number of people who speak it?'],
+    scope: 'Training-data availability is a measure of how well AI models can serve a language, not a measure of use.',
     index: [{ k: 'c', t: 'Consumer AI activity by language', d: 'share of consumer AI activity in each language' }, { k: 'c', t: 'Consumer AI activity by language and industry', d: 'work use type, 10 industry groups; needs a new Index cut (part b)' }, { k: 'c', t: 'Consumer AI activity by language and district', d: 'needs a new Index cut (part c)' }],
     supps: [{ t: 'Low-resource language index (World Bank)', d: 'text and audio training-data availability for AI models: one ranking per country for each, plus scores by language; in development' }, { t: 'Internet access and income (World Bank)', d: 'the controls for the language gap' }],
     also: [['DHS: native language of respondent', QX_URL.dhslang, 'example variable, Togo MIS 2017'], ['Afrobarometer: language spoken at home', QX_URL.afrolang, 'example variable, Eswatini 2021'], ['CLEAR Global language data', QX_URL.clear, 'compiles census, DHS and Afrobarometer; about 40 countries']],
-    limits: ['Language detection. Language is identified automatically, and detection is weakest for low-resource languages and mixed-language messages, so their shares may be undercounted.', 'Activity is not people: heavy users count many times, so a language’s share of activity is not its share of users.', 'New cuts. The Index page reports language by country only; parts b and c show what language by industry and by district would add. Industry covers the work use type only.', 'Small districts. Cells below the minimum amount of activity are hidden, and these are often where regional languages dominate.', 'Causation. Language resources are correlated with income, infrastructure and skills. Controlling for internet access and income narrows the confound but does not remove it, so read the language gap as an association.', 'Home-language shares. Census and DHS coverage is uneven and the categories differ from the Index’s detected languages, so parity ratios are approximate.', QX_SELECT],
+    limits: ['Language detection and activity. Language is identified automatically, and detection is weakest for low-resource languages and mixed-language messages, so their shares may be undercounted. Activity is not people: heavy users count many times, so a language’s share of activity is not its share of users.', 'New cuts and small districts. The Index page reports language by country only; parts b and c show what language by industry and by district would add. Industry covers the work use type only, and cells below the minimum amount of activity are hidden, often where regional languages dominate.', 'Causation. Language resources are correlated with income, infrastructure and skills. Controlling for internet access and income narrows the confound but does not remove it, so read the language gap as an association, not a causal effect.', 'Home-language shares. Census and DHS coverage is uneven and the categories differ from the Index’s detected languages, so parity ratios are approximate.', QX_SELECT],
     context: ['Prioritize local-language models where there are gaps in use and performance by language.', 'Inform language and inclusion policy, for example by building indigenous-language materials for teachers.'],
     build() {
       const L = ['National language', 'English', 'Regional language A', 'Regional language B', 'Other languages'], LC = [NAVY, RAMP[3], RAMP[2], RAMP[1], T.gray400];
       const c = [74, 14, 7, 2, 3], lr = [55, 98, 12, 4];
       const IN = [['Agriculture, forestry and fishing', [38, 4, 44, 12, 2]], ['Trade, transport, accommodation and food', [72, 8, 15, 4, 1]], ['Public administration', [80, 10, 8, 1, 1]], ['Education', [70, 18, 9, 2, 1]], ['Real estate, professional, scientific, technical and administrative', [66, 26, 6, 1, 1]], ['Financial and insurance activities', [68, 28, 3, 0, 1]], ['Human health and social work', [52, 40, 5, 1, 2]], ['Information and communication', [55, 42, 2, 0, 1]]];
       const pop = [52, 3, 28, 12, 5], au = [38, 96, 7, 2], pr = c.map((v, i) => Math.round(v / pop[i] * 100) / 100), LD = qxLangData();
-      const parity = { rows: L.map((l, i) => [l, pop[i], c[i], pr[i] + '×', i < 4 ? lr[i] : null, i < 4 ? au[i] : null]),
-        chart: { kind: 'bars', horizontal: true, rowH: 72, labels: L, unit: '%', max: 90, series: [{ name: 'Share of population (home language)', color: 'supp', data: pop }, { name: 'Share of consumer AI activity', color: 'consumer', data: c }],
-          title: `Who speaks each language and how much of the AI activity is in it, in ${CX}`, sub: 'Share of population by home language against share of consumer AI activity (%), latest quarter', src: 'Census or DHS home-language shares (approximate); Index: consumer AI activity by language. Values are illustrative.', alt: `Grouped bar chart for ${CX}: share of the population and share of consumer AI activity for each language.` } };
-      const tiles = [{ v: String(LD.cx.rank.text), l: `text training-data ranking, of ${LD.N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' }, { v: String(LD.cx.rank.audio), l: `audio training-data ranking, of ${LD.N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' },
-        { v: LD.cx.gap + '%', l: 'consumer AI use compared with what internet access and income predict', s: 'Index and World Bank indicators', k: 'c' }, { v: pr[2] + '×', l: 'Regional language A: share of AI activity relative to share of population', s: 'Index and census or DHS', k: 'c' }];
+      const LP = L.map((l, i) => `${l} (${pr[i]}×)`);
+      const parity = {
+        chart: { kind: 'bars', horizontal: true, rowH: 72, labels: LP, unit: '%', max: 90, series: [{ name: 'Share of population (home language)', color: 'supp', data: pop }, { name: 'Share of consumer AI activity', color: 'consumer', data: c }],
+          title: `Who speaks each language and how much AI activity is in it, in ${CX}`, sub: 'Share of population by home language against share of consumer AI activity (%), latest quarter. Parity ratio in brackets: share of activity divided by share of population; below 1 means the language is used less than its number of speakers suggests.', src: 'Index: consumer AI activity by language; census or DHS home-language shares (approximate, and not available in every country). Values are illustrative.', alt: `Grouped bar chart for ${CX}: share of the population and share of consumer AI activity for each language.` } };
+      const tiles = [{ v: LD.cx.rank.text + ' / ' + LD.cx.rank.audio, l: `text / audio training-data ranking, of ${LD.N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' },
+        { v: LD.cx.gap + '%', l: 'consumer AI use compared with what internet access and income predict', s: 'Index and World Bank indicators', k: 'c' }];
       const loc = IN.map(x => x[1][2] + x[1][3]), en = IN.map(x => x[1][1]);
       const li = loc.indexOf(Math.max.apply(null, loc)), ei2 = en.indexOf(Math.max.apply(null, en));
       const M = QX_D1.map((d, i) => ({ n: d.n, r: d.r, c: d.c, s: QX_LM.s[i], l: QX_LM.l[i] })), hi = M.filter(d => d.s != null && d.s >= 40), hid = M.filter(d => d.s == null);
       const nm = a => { const ids = a.map(d => d.n.replace('District ', '')); return a.length === 1 ? a[0].n : 'Districts ' + ids.slice(0, -1).join(', ') + ' and ' + ids[ids.length - 1]; };
       return {
         title: `Which languages do people in ${CX} use with AI, how does that differ by industry and across the country, and is language a barrier to adoption?`,
-        subA: 'Language of consumer AI activity',
-        chart: { kind: 'bars', horizontal: true, rowH: 42, labels: L, unit: '%', max: qxNice([c], 10, 1.2), series: [{ name: 'Share of consumer AI activity (%)', color: 'consumer', data: c }],
-          title: `Language of consumer AI activity in ${CX}`, sub: 'Share of consumer AI activity (%), latest quarter', src: 'Index: consumer AI activity by language. Values are illustrative.', alt: `Bar chart for ${CX}: share of consumer AI activity in each language.` },
-        note: { head: `${L[0]} carries most AI activity`, text: [`${c[0]}% of AI activity in ${CX} is in the national language and ${c[1]}% in English; regional languages together account for ${c[2] + c[3]}%.`, 'Where a census or DHS records home language, compare these shares with the share of people who speak each language at home.'] },
+        subA: 'Language of consumer AI activity, against the share of people who speak each language',
+        chart: parity.chart,
+        note: { head: `${L[0]} carries most AI activity`, text: [`${c[0]}% of AI activity in ${CX} is in the national language and ${c[1]}% in English; regional languages together account for ${c[2] + c[3]}%.`, `Compared with the share of people who speak each language at home, ${L[2].toLowerCase()} is used at ${pr[2]}× its population share.`] },
         subB: 'By industry: language of work-related consumer AI activity, if the Index reports language by industry',
         chart2: { kind: 'bars', horizontal: true, stacked: true, labels: IN.map(x => x[0]), unit: '%', max: 100, noEnd: true, series: L.map((l, k) => ({ name: l, color: LC[k], data: IN.map(x => x[1][k]) })),
           title: `Language of work-related consumer AI activity in ${CX}, by industry`, sub: 'Share of each industry’s work-related consumer AI activity (%); each bar adds to 100', src: 'Index: consumer AI activity by language and industry, work use type (needs a new Index cut). Values are illustrative.', alt: `Stacked bar chart for ${CX}: language mix of work-related consumer AI activity in eight industries.` },
@@ -1369,8 +1359,7 @@ const QX = [
   },
   // 7 ---------------------------------------------------------------
   {
-    asked: { Labor: 'OECD, IDB, IDB Invest, World Bank' },
-    fit: 'combined', g: { use: 'c', act: 'c' }, supp: 'Labour and firm surveys',
+    g: { use: 'c', act: 'c' }, supp: 'Labour and firm surveys',
     ask: ['How much work-related consumer AI activity goes to running a business: marketing, customers, planning, finance, pricing and paperwork?', 'Which of these activities are growing fastest?', 'What do labour and firm surveys say about how many people work for themselves, and how many firms of each size use AI?'],
     scope: 'These activities are done in firms of every size. The Index cannot tell a sole trader from a large firm, so this shows how AI supports running a business, not SME adoption.',
     index: [{ k: 'c', t: 'Use type: Work', d: 'work-related consumer AI activity' }, { k: 'c', t: 'Business-running work activities (O*NET IWAs)', d: 'e.g. Develop marketing or promotional materials; Respond to customer problems or inquiries; Calculate financial data. Annual by country' }],
@@ -1393,8 +1382,7 @@ const QX = [
   },
   // 8 ---------------------------------------------------------------
   {
-    asked: { Digital: 'EBRD, CAF', Education: 'World Bank, ADB, IDB, AfDB', Labor: 'UNDP, IMF' },
-    fit: 'combined', g: { cons: 'c', api: 'a', use: 'c', act: 'c', ind: 'b' }, supp: 'Digital government',
+    g: { cons: 'c', api: 'a', use: 'c', act: 'c', ind: 'b' }, supp: 'Digital government',
     ask: ['How much API use is classified to public administration, and is it growing?', 'What is work-related consumer AI activity in public administration about?', 'How much do people use AI to deal with forms, permits and public information?'],
     scope: 'Parts a and b use the Index’s public administration industry, which classifies activity by what it is about, not by who the user is. Part c is a proxy: the Index does not yet identify activity in which a person is dealing with a government service.',
     index: [{ k: 'a', t: 'API token volume by industry', d: 'public administration' }, { k: 'c', t: 'Consumer AI activity at work by industry and work activity', d: 'public administration' }, { k: 'c', t: 'Personal consumer AI activity by work activity', d: 'paperwork and rules activities (proxy, part c); by region, too rare to report by country' }, { k: 'b', t: 'Regional and world aggregates', d: 'the same measures, for comparison' }],
@@ -1426,8 +1414,7 @@ const QX = [
   },
   // 9 ---------------------------------------------------------------
   {
-    asked: { Labor: 'IMF, IDB, IDB Invest, OECD' },
-    fit: 'combined', g: { use: 'c', occ: 'c' }, supp: 'Exposure and employment',
+    g: { use: 'c', occ: 'c' }, supp: 'Exposure and employment',
     ask: ['Which occupations in Country X are most exposed to generative AI?', 'Is AI activity at work concentrated in the most exposed occupations, or are some exposed occupations barely using it?', 'How many workers are in the occupations the ILO rates most exposed?'],
     scope: 'Exposure measures what generative AI could do in an occupation, not what is happening. Each Index occupational topic is defined as a set of ISCO-08 codes, the classification the ILO scores, so each topic gets an exposure score averaged from its occupations and weighted by employment.',
     index: [{ k: 'c', t: 'Use type: Work', d: 'work-related consumer AI activity' }, { k: 'c', t: 'Occupational topic', d: '15 topics, each defined as a set of ISCO-08 codes' }],
@@ -1451,10 +1438,71 @@ const QX = [
         tiles: [{ v: '7%', l: 'of employment is in occupations in the ILO’s highest exposure gradient', s: 'ILO generative AI exposure index (2025), ILOSTAT', k: 's' }]
       };
     }
+  },
+  // 9 ---------------------------------------------------------------
+  {
+    g: { api: 'a', ind: 'a', mod: 'a' }, supp: 'Developers and model hubs',
+    ask: ['Where are open models used, and how does that compare with proprietary models: what share of API tokens goes to open models, and is it rising?', 'In which industries do open models carry more of API use than proprietary models?', 'How does the region of origin of open models differ from that of proprietary models?', 'How much open-model use falls outside the Index, such as models that people download and run themselves?'],
+    scope: 'The Index sees API tokens reported by coalition firms. Open models that a firm hosts itself or a person runs on their own device do not pass through those APIs, so the Index shows open-model use through hosted APIs, not all open-model use.',
+    index: [{ k: 'a', t: 'Open-source vs proprietary model use', d: 'share of API tokens' }, { k: 'a', t: 'API token volume by industry, split by open and proprietary', d: 'needs a new Index cut (part a)' }, { k: 'a', t: 'Region of origin of models used, split by open and proprietary', d: 'needs a new Index cut (part b)' }, { k: 'b', t: 'Regional and world aggregates', d: 'the same measures, for comparison' }],
+    supps: [{ t: 'Hugging Face: downloads by country', d: 'country-level downloads of open models, and models uploaded by organisations in the country (data-partner request)' }, { t: 'GitHub: open repositories', d: 'public repositories, developers, pushes and open-source licences by economy, quarterly (Innovation Graph); AI repositories identified from repository topics and libraries through the GitHub API' }, { t: 'Developer surveys', d: 'which models developers use and why, by country, where respondents allow' }],
+    limits: ['Self-hosted use. Open models run on a firm’s own servers or a person’s device do not pass through the API, so the open share shown covers hosted API use only.', 'What counts as open. The open or proprietary label comes from the reporting firms; models with open weights but restrictive licences may be classified either way.', 'Downloads and repositories. A download is not a user and many downloads are automated or repeated; a repository can be a tutorial or a fork. Treat both as signals of interest and building, not of use.', 'Tokens are not firms or people: one large client can dominate an industry, and models differ in price per token.', 'Country attribution. Tokens are assigned to a country by the reporting firms, so AI built abroad and used in Country X may not be counted here.', QX_MIN],
+    context: ['Decide where to invest in local compute and hosting if open models carry a rising share of use.', 'Inform procurement and data-residency rules: open models can be run in country, while most proprietary models cannot.', 'Target support for local developers who build on open models.'],
+    build() {
+      const labels = ['Information and communication', 'Real estate, professional, scientific, technical and administrative', 'Financial and insurance activities', 'Trade, transport, accommodation and food', 'Education', 'Public administration'];
+      const op = [48, 36, 22, 31, 41, 27], pr = op.map(v => 100 - v), hi = op.indexOf(Math.max.apply(null, op)), lo = op.indexOf(Math.min.apply(null, op));
+      const R = ['North America', 'Europe', 'China', 'Other'], ro = [44, 17, 31, 8], rp = [85, 12, 1, 2];
+      const OC = RAMPS.api[3], PC = RAMPS.api[1];
+      const OS = 34, rt = ro.map((v, i) => OS / 100 * v + (100 - OS) / 100 * rp[i]), rs = ro.map((v, i) => Math.round(100 * OS / 100 * v / rt[i])), RL = R.map((r, i) => `${r} (${Math.round(rt[i])}% of tokens)`);
+      return {
+        title: `Where and how are open models used in ${CX}, and how does that compare with proprietary models?`,
+        subA: 'Where: open and proprietary models by industry',
+        chart: { kind: 'bars', horizontal: true, stacked: true, labels, unit: '%', max: 100, noEnd: true, series: [{ name: 'Open models', color: OC, data: op }, { name: 'Proprietary models', color: PC, data: pr }],
+          title: `Open and proprietary models in API use in ${CX}, by industry`, sub: 'Share of each industry’s API tokens (%), latest quarter; each bar adds to 100', src: 'Index: API token volume by industry and open or proprietary model (needs a new Index cut). Values are illustrative.', alt: `Stacked bar chart for ${CX}: share of API tokens going to open and proprietary models in six industry groups.` },
+        note: { head: `Open models carry most in ${lcs(labels[hi])}`, text: [`Open models take ${op[hi]}% of API tokens in ${lcs(labels[hi])}, against ${op[lo]}% in ${lcs(labels[lo])}.`] },
+        subB: 'How: open models by region of origin',
+        chart2: { kind: 'bars', horizontal: true, labels: RL, unit: '%', max: 100, series: [{ name: 'Open models as % of the tokens from that region', color: OC, data: rs }],
+          title: `How much of each region’s model use is open, in ${CX}`, sub: 'For the models made in each region, the share of tokens that go to open models (%). The region’s share of all API tokens is in brackets. Latest quarter.', src: 'Index: region of origin of models, split by open or proprietary (needs a new Index cut). Values are illustrative.', alt: `Bar chart for ${CX}: open models as a share of API tokens, for models from North America, Europe, China and other regions.` },
+        note2: { head: 'Open models are most of what comes from China, a minority of what comes from North America', text: [`${rs[2]}% of tokens to models of Chinese origin go to open models, against ${rs[0]}% for models of North American origin.`] },
+        tiles: [{ v: '27% → 34%', l: 'open-model share of API tokens, from four quarters ago to the latest quarter; the regional median is 29%', s: 'Index: open-source vs proprietary, with regional aggregate', k: 'a' }, { v: '10', l: 'open-model downloads per 1,000 people in the latest quarter, against a regional median of 14', s: 'Hugging Face, downloads by country; UN population estimates', k: 's' }, { v: '32', l: 'new public AI repositories per million people in the latest quarter, against a regional median of 45', s: 'GitHub Innovation Graph and GitHub API; UN population estimates', k: 's' }]
+      };
+    }
+  },
+  // 10 --------------------------------------------------------------
+  {
+    g: { lang: 'c' }, supp: 'Survey, language data and device sales',
+    ask: ['To what extent do people interact with AI by text, by audio (voice), and through images or video?', 'How good is the audio training data for the languages people use in Country X, and how does it compare with how much each language is used?', 'How widely are augmented reality (AR) devices adopted, and how does Country X compare?'],
+    scope: 'The Index does not report whether input was text or voice, and it does not see AR. Modality comes from a proposed survey in select countries, with the Index supplying the language mix to weight it. Audio quality comes from the World Bank low-resource language index, which scores the audio training data for each language; every language has speech models, and the index captures how good they are likely to be. AR adoption is measured with device sales, which count units sold, not people who use them or use them with AI.',
+    index: [{ k: 'c', t: 'Consumer AI activity by language', d: 'share of consumer AI activity in each language, used to weight the survey and to set against audio training data' }],
+    supps: [{ t: 'Proposed survey of AI users in select countries', d: 'modes used (text, voice, image or video), and AR device ownership and use' }, { t: 'Low-resource language index (World Bank)', d: 'audio training-data ranking by country and score by language, as a measure of speech-model quality; in development' }, { t: 'AR device index (proposed)', d: 'AR headsets and smart glasses sold per 1,000 people over four quarters, relative to the world median' }],
+    limits: ['Survey coverage. Results come from select countries and are self-reported; people over-report some modes and under-report others. Sample sizes in smaller countries will be small.', 'Who uses AI. The survey describes AI users, not the whole population; the Index language mix is used to weight it, which assumes users in the survey resemble the Index’s.', 'Audio training data. The score measures how much and how good the training data is, not how well models perform in practice; low use of a language can also reflect devices, literacy or privacy.', 'AR is sales, not use. Device sales do not show whether anyone uses the device with AI, and shipment estimates cover mainly high-income markets, so many countries have little data.'],
+    context: ['Prioritize speech data and speech-model quality for languages where audio training data is scarce, especially where low literacy limits text use.', 'Plan voice-first services, for example health and agriculture advice, where voice is how people reach AI.', 'Track early AR adoption to judge whether AR-based training and services are viable.'],
+    build() {
+      const LD = qxLangData(), N = LD.N, L = ['National language', 'English', 'Regional language A', 'Regional language B'];
+            const DR = [['English', 96, 3, 14], ['National language', 38, 52, 74], ['Regional language A', 7, 28, 7], ['Regional language B', 2, 12, 2], ['Other languages', null, 5, 3]], dl = DR.map(r => [r[0], r[1] == null ? 'no audio score' : 'audio score ' + r[1]]), gp = DR.map(r => r[3] - r[2]);
+      const mixL = ['Text', 'Voice (audio)', 'Image or video'], mix = [97, 31, 24];
+      const ar = [['Country X', 36], ['Regional median', 64], ['World median', 100], ['Upper-middle-income median', 140], ['High-income median', 420]];
+      return {
+        title: `To what extent do people in ${CX} interact with AI by text, audio, and/or augmented reality?`,
+        subA: 'Text, voice and image or video: proposed survey',
+        chart: { kind: 'bars', horizontal: true, rowH: 42, labels: mixL, unit: '%', max: 100, series: [{ name: 'Share of AI users who use each mode (%)', color: 'supp', data: mix }],
+          title: `How AI users in ${CX} interact with AI`, sub: 'Share of AI users who use each mode (%); users can choose more than one, so bars do not add to 100', src: 'Proposed survey of AI users in select countries, weighted to the Index language mix. Values are illustrative.', alt: `Bar chart for ${CX}: share of AI users who use text, voice and image or video.` },
+        note: { head: 'Nearly all AI users use text; about three in ten use voice', text: [`${mix[0]}% of AI users in ${CX} use text and ${mix[1]}% use voice.`] },
+        subB: 'The use gap, by language and audio training data',
+        chart2: { rows: DR.map(r => ({ n: r[0], score: r[1], pop: r[2], act: r[3] })),
+          title: `Audio training data, population and AI activity, by language, in ${CX}`, sub: 'Languages are ordered from most to least audio training data. Compare the grey bar (share of people who speak the language at home) with the blue bar (share of consumer AI activity); the gap is the difference in percentage points, in orange where the language is used less than its share of speakers.', src: 'Index: consumer AI activity by language; census or DHS home-language shares (approximate); World Bank low-resource language index (in development). Values are illustrative.' },
+        note2: { head: 'The gaps are in the languages with the weakest audio training data', text: [`Regional languages A and B, with audio scores of ${DR[2][1]} and ${DR[3][1]}, are used ${Math.abs(gp[2])} and ${Math.abs(gp[3])} points below their share of speakers. English and the national language, with higher scores, are used above theirs.`] },
+        subC: 'AR adoption: AR device index',
+        chart3: { kind: 'bars', horizontal: true, labels: ar.map(x => x[0]), unit: '', max: 480, legend: [{ name: 'AR device index (world median = 100); Country X in orange', color: 'supp' }], series: [{ name: 'AR device index (world median = 100)', color: ar.map(x => x[0] === 'Country X' ? ORANGE : 'supp'), data: ar.map(x => x[1]) }],
+          title: `AR device index: how ${CX} compares`, sub: 'AR headsets and smart glasses sold per 1,000 people, four quarters to the latest quarter, relative to the world median (= 100)', src: 'Proposed AR device index, from device shipment estimates or customs import records, and UN population estimates. Values are illustrative.', alt: `Bar chart: AR device index for ${CX} against regional, world, upper-middle-income and high-income medians.` },
+        note3: { head: `${CX} is at 36% of the world median`, text: ['Device sales show how many AR devices reach people, not how they are used with AI.'] },
+        tiles: [{ v: String(LD.cx.rank.audio), l: `audio training-data ranking, of ${N} economies (1 = most data)`, s: 'World Bank low-resource language index (in development)', k: 's' }, { v: mix[1] + '%', l: 'of AI users use voice', s: 'Proposed survey of AI users', k: 's' }, { v: '0.8', l: 'AR headsets and smart glasses sold per 1,000 people, last four quarters', s: 'AR device index (proposed), device shipment estimates', k: 's' }]
+      };
+    }
   }
 ];
 
-let qxSel = 0, qxCharts = [], qxOcc = 0, qxReg = 0, qxTab = 0;
+let qxSel = -1, qxCharts = [], qxOcc = 0, qxReg = 0, qxTab = 0;
 // illustrative Admin 1 regions for the language question: c = share of AI activity, h = main language spoken (%), languages in the question's order
 const QX_REG6 = [
   { n: 'Capital region', c: [78, 18, 3, 0, 1], h: [80, 5, 10, 2, 3] },
@@ -1467,10 +1515,6 @@ const qxCol = k => k === 'consumer' ? MCOL.consumer : k === 'api' ? MCOL.api : k
 function qxSq(k, s) {
   const bg = k === 'c' ? MCOL.consumer : k === 'a' ? MCOL.api : k === 's' ? T.gray400 : `linear-gradient(90deg, ${MCOL.consumer} 50%, ${MCOL.api} 50%)`;
   return `<span class="qx-sq" style="width:${s || 14}px;height:${s || 14}px;background:${bg};"></span>`;
-}
-function qxFitChip(f) {
-  const g = f === 'direct' ? `background:${NAVY};` : f === 'combined' ? `background:linear-gradient(90deg, ${NAVY} 50%, #fff 50%);` : 'background:#fff;';
-  return `<span class="qx-fit" title="${esc(QX_FIT[f][1])}"><span class="qx-fit-g" style="${g}"></span>${QX_FIT[f][0]}</span>`;
 }
 // shows the value at the end of each bar, or the total on top of a stacked column
 const qxEndLabels = { id: 'qxEnd', afterDatasetsDraw(ch, a, o) {
@@ -1519,9 +1563,19 @@ function qxLolliCfg(c, narrow) {
   cfg.options.scales.x.title = { display: true, text: 'Median speed (Mbps)', font: { weight: '600' } };
   return cfg;
 }
+// linked bars: one row per language, with aligned bar columns for audio training data, share of the population and share of AI activity, and the gap
+function qxLangBars(c) {
+  const bar = (v, col, max, suf) => v == null ? `<span style="color:${T.gray600};font-size:0.8125rem;">No score</span>` : `<div style="display:flex;align-items:center;gap:0.5rem;"><div style="flex:1;background:#eef0f4;height:18px;"><div style="width:${Math.max(1, v / max * 100)}%;height:100%;background:${col};"></div></div><b style="min-width:2.6em;font-size:0.875rem;color:${INK};">${v}${suf}</b></div>`;
+  const th = (t, sub) => `<th style="${sTh}text-align:left;vertical-align:bottom;">${esc(t)}${sub ? `<div style="font-weight:400;font-size:0.75rem;color:${T.gray600};">${esc(sub)}</div>` : ''}</th>`;
+  const rows = c.rows.map(r => { const g = r.act - r.pop, gt = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g) + ' pts';
+    return `<tr><td style="${sTd}vertical-align:middle;"><b>${esc(r.n)}</b></td><td style="${sTd}vertical-align:middle;">${bar(r.score, TEAL, 100, '')}</td><td style="${sTd}vertical-align:middle;">${bar(r.pop, T.gray400, 100, '%')}</td><td style="${sTd}vertical-align:middle;">${bar(r.act, MCOL.consumer, 100, '%')}</td><td style="${sTd}vertical-align:middle;text-align:right;white-space:nowrap;"><b style="color:${g < 0 ? ORANGE : INK};">${gt}</b></td></tr>`; }).join('');
+  return `<div class="qx-chartbox"><div class="qx-ct">${esc(c.title)}</div><div class="qx-cs">${esc(c.sub)}</div>
+    <div style="overflow-x:auto;margin-top:0.5rem;"><table style="${sTableBase}min-width:640px;"><thead><tr>${th('Language')}${th('Audio training data', 'score, 0 to 100')}${th('Share of the population', 'speak it at home (%)')}${th('Share of AI activity', 'consumer AI activity (%)')}<th style="${sTh}text-align:right;vertical-align:bottom;">Gap<div style="font-weight:400;font-size:0.75rem;color:${T.gray600};">activity minus population</div></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="qx-csrc"><b>Source:</b> ${esc(c.src)}</p></div>`;
+}
 const qxPtLabels = { id: 'qxPtLab', afterDatasetsDraw(ch, a, o) {
   if (!o.on) return; const ctx = ch.ctx, m = ch.getDatasetMeta(0); ctx.save(); ctx.font = '600 12px ' + Chart.defaults.font.family; ctx.fillStyle = INK; ctx.textBaseline = 'middle';
-  m.data.forEach((el, i) => { const p = ch.data.datasets[0].data[i], r = p.r || 6; if (p.al === 'T') { ctx.textAlign = 'right'; ctx.fillText(I18N.t(p.s || ''), el.x + 4, el.y - r - 8); return; } ctx.textAlign = p.al === 'L' || el.x > ch.chartArea.right - 110 ? 'right' : 'left'; ctx.fillText(I18N.t(p.s || ''), el.x + (ctx.textAlign === 'right' ? -r - 4 : r + 4), el.y); });
+  m.data.forEach((el, i) => { const p = ch.data.datasets[0].data[i], r = p.r || 6; if (p.al === 'D') { ctx.textAlign = 'center'; ctx.fillText(I18N.t(p.s || ''), el.x, el.y + r + 10); return; } if (p.al === 'T') { ctx.textAlign = 'right'; ctx.fillText(I18N.t(p.s || ''), el.x + 4, el.y - r - 8); return; } ctx.textAlign = p.al === 'L' || el.x > ch.chartArea.right - 110 ? 'right' : 'left'; ctx.fillText(I18N.t(p.s || ''), el.x + (ctx.textAlign === 'right' ? -r - 4 : r + 4), el.y); });
   ctx.restore(); } };
 function qxScatCfg(c, narrow) {
   const sized = c.pts.some(p => p.r);
@@ -1529,7 +1583,7 @@ function qxScatCfg(c, narrow) {
     data: { datasets: [{ label: c.title, data: c.pts, pointBackgroundColor: c.pts.map(p => p.c), pointBorderColor: sized ? '#fff' : INK, pointBorderWidth: sized ? 1.5 : 0.75, pointRadius: sized ? c.pts.map(p => narrow ? p.r * 0.7 : p.r) : (narrow ? 5 : 6.5), pointHoverRadius: sized ? c.pts.map(p => p.r + 2) : 8 }].concat(c.line ? [{ type: 'line', label: 'Linear fit', data: c.line, borderColor: INK, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0, fill: false, tension: 0 }] : []) },
     options: { layout: { padding: { top: 8, right: 12 } },
       plugins: { legend: { display: false }, qxPtLab: { on: sized && !narrow }, tooltip: { filter: t => t.datasetIndex === 0, callbacks: { label: t => c.tip ? c.tip(t.raw) : ` ${t.raw.n}: ${t.raw.x} Mbps, ${t.raw.y} per 100 people` } } },
-      scales: { x: { beginAtZero: c.xmin == null, min: c.xmin, max: c.xmax, title: { display: true, text: c.xl, font: { weight: '600' } } }, y: { beginAtZero: true, title: { display: true, text: c.yl, font: { weight: '600' } } } } } };
+      scales: { x: { beginAtZero: c.xmin == null, min: c.xmin, max: c.xmax, title: { display: true, text: c.xl, font: { weight: '600' } } }, y: { beginAtZero: true, max: c.ymax, title: { display: true, text: c.yl, font: { weight: '600' } } } } } };
 }
 // hex map of illustrative districts, coloured by speed band x AI-use band
 function qxHexMap(sub) {
@@ -1576,7 +1630,7 @@ function qxSubnat(sub) {
 // ---- Question 6, part c: is language a barrier? Illustrative country data, computed once.
 // Each country gets a text and an audio training-data ranking (1 = most data); consumer AI use and API tokens are built from the same
 // scores as the Index mock, with a modest independent language effect so the output shows what a real result would look like.
-let qxLang = 'text', qxLD = null, qxHeatCfg = {};
+let qxLang = 'text', qxLD = null, qxHeatCfg = {}, qxHeatOpen = false;
 function qxLangData() {
   if (qxLD) return qxLD;
   const names = topojson.feature(WORLD, WORLD.objects.countries).features.map(f => f.properties.name).filter((n, i, a) => !SKIP.includes(n) && !NO_DATA.includes(n) && a.indexOf(n) === i);
@@ -1634,36 +1688,28 @@ function qxLangScat() {
     tip: p => ` ${p.n}: rank ${p.x}, ${p.y > 0 ? '+' : ''}${p.y}% against expected` };
 }
 function qxBarrier(b) {
-  const D = qxLangData(), m = qxLang, o = m === 'text' ? 'audio' : 'text', f = D.fit[m], fo = D.fit[o], per10 = Math.abs(f.slope * 10).toFixed(1), dir = f.slope < 0 ? 'below' : 'above';
+  const D = qxLangData(), m = qxLang, f = D.fit[m], per10 = Math.abs(f.slope * 10).toFixed(1), dir = f.slope < 0 ? 'below' : 'above';
   const tog = `<div class="qx-tg" role="group" aria-label="Training-data measure">${['text', 'audio'].map(k => `<button type="button" class="qx-tgb" data-qx-lt="${k}" aria-pressed="${m === k}">${qxHeatLab[k]}</button>`).join('')}</div>`;
-  const rows = b.parity.rows.map(r => `<tr><td style="${sTd}">${esc(r[0])}</td><td style="${sTdEnd}">${r[1]}%</td><td style="${sTdEnd}">${r[2]}%</td><td style="${sTdEnd}"><b>${r[3]}</b></td><td style="${sTdEnd}">${r[4] == null ? 'n/a' : r[4]}</td><td style="${sTdEnd}">${r[5] == null ? 'n/a' : r[5]}</td></tr>`).join('');
-  const tbl = `<table style="${sTableBase}"><thead><tr><th style="${sTh}">Language</th><th style="${sThEnd}">Share of population (home language)</th><th style="${sThEnd}">Share of consumer AI activity</th><th style="${sThEnd}">Parity ratio</th><th style="${sThEnd}">Text score (0 to 100)</th><th style="${sThEnd}">Audio score (0 to 100)</th></tr></thead><tbody>${rows}</tbody></table>`;
   const ptRows = D.names.slice().sort((a, c) => D.rank[m][a] - D.rank[m][c]).map(n => `<tr><td style="${sTd}">${esc(I18N.t(n))}</td><td style="${sTdEnd}">${D.rank[m][n]}</td><td style="${sTdEnd}">${D.gap[n] > 0 ? '+' : ''}${D.gap[n]}%</td></tr>`).join('');
   return `
-    <div class="qx-sub"><span class="qx-subn">c</span>Is language a barrier to AI adoption?</div>
+    <div class="qx-sub"><span class="qx-subn">d</span>Is language a barrier to AI adoption?</div>
     <div class="qx-answer">
       ${qxTiles(b.tiles, `${CX} at a glance`)}
-      <h5 class="qx-tl">1. Across countries: AI adoption against training data for each language</h5>
-      <p class="qx-nu">Countries are ranked on how much text and audio training data exists for their languages. Each cell counts the countries in a pair of deciles. If language held back adoption, the counts would run from the bottom left to the top right.</p>
       ${tog}
-      <div class="qx-heats">${qxHeat('qx-heat-c', 'consumer', m)}${qxHeat('qx-heat-a', 'api', m)}</div>
-      <p class="qx-nu"><b>Text and audio.</b> Text rank explains ${(f.r2 * 100).toFixed(0)}% of the variation in adoption beyond connectivity and income, and audio rank ${(fo.r2 * 100).toFixed(0)}%. ${m === 'text' ? (f.r2 >= fo.r2 ? 'Text is the stronger link here.' : 'Audio is the stronger link here: voice is the likelier bottleneck.') : (f.r2 >= fo.r2 ? 'Audio is the stronger link here: voice is the likelier bottleneck.' : 'Text is the stronger link here.')}</p>
-      <h5 class="qx-tl">2. Holding connectivity and income constant: the language gap</h5>
       <div class="qx-chartbox"><div class="qx-ct">AI use relative to what internet access and income predict, against the ${qxHeatLab[m].toLowerCase()} ranking</div><div class="qx-cs">One dot per country. Linear fit: R² = ${fmt2(f.r2)}, r = ${fmt2(f.r)}, n = ${D.N}. Dots below zero use AI less than comparable countries.</div>
         <div class="qx-cv" style="height:420px;"><canvas id="qx-canvas11" role="img" aria-label="Scatter plot: consumer AI use relative to what internet access and income predict, against the ${esc(qxHeatLab[m].toLowerCase())} ranking, one dot per country."></canvas></div>
         <div class="qx-leg"><span><span class="qx-sq" style="width:12px;height:12px;background:${MCOL.consumer};"></span>Countries</span><span><span class="qx-sq" style="width:12px;height:12px;background:${ORANGE};"></span>${esc(CX)}</span><span>Dashed line: linear fit</span></div>
         <p class="qx-csrc"><b>Source:</b> Index: consumer AI activity per resident; World Bank low-resource language index (in development); World Bank internet access and income. Values are illustrative.</p>
         <details class="qx-det"><summary>Show the values</summary><div style="max-height:18rem;overflow:auto;"><table style="${sTableBase}"><thead><tr><th style="${sTh}">Country</th><th style="${sThEnd}">${qxHeatLab[m]} rank</th><th style="${sThEnd}">AI use against expected</th></tr></thead><tbody>${ptRows}</tbody></table></div></details></div>
-      <p class="qx-nu"><b>How to read it.</b> Among countries with similar internet access and income, each 10 places further down the ${m} ranking goes with consumer AI use about ${per10}% ${dir} what those two factors predict. This is an association, not a causal estimate: a country’s language resources can also reflect its wider digital ecosystem.</p>
-      <h5 class="qx-tl">3. Inside ${CX}: is each language used in proportion to its speakers?</h5>
-      ${qxChartBox(b.parity.chart, 'qx-canvas12')}
-      <div class="qx-chartbox" style="margin-top:1rem;"><div class="qx-ct">Parity ratio and training data, by language</div><div class="qx-cs">Parity ratio = share of consumer AI activity divided by share of the population who speak the language at home. Below 1 means the language is used less than its number of speakers suggests.</div>${tbl}<p class="qx-csrc"><b>Source:</b> Index: consumer AI activity by language; census or DHS home-language shares (approximate, and not available in every country); World Bank low-resource language index. Values are illustrative.</p></div>
-      <p class="qx-nu"><b>How to read it.</b> Everyone in this comparison has the same network and prices, so a low parity ratio for a low-resource language is the clearest sign that language is holding use back. Caveats: activity is not people, and language detection is weakest for low-resource languages, which understates their shares.</p>
+      <p class="qx-nu"><b>How to read it.</b> Among countries with similar internet access and income, each 10 places further down the ${m} ranking goes with consumer AI use about ${per10}% ${dir} what those two factors predict.</p>
+      <details class="qx-det" id="qx-heatdet"${qxHeatOpen ? ' open' : ''}><summary>Show the raw pattern, before accounting for internet access and income</summary>
+        <p class="qx-nu">Each cell counts the countries in a pair of deciles. If language held back adoption, the counts would run from the bottom left to the top right.</p>
+        <div class="qx-heats">${qxHeat('qx-heat-c', 'consumer', m)}</div></details>
     </div>`;
 }
 function qxTable(c) {
   const head = `<th style="${sTh}"></th>` + c.series.map(s => `<th style="${sThEnd}">${esc(s.name)}</th>`).join('');
-  const rows = c.labels.map((l, i) => `<tr><td style="${sTd}">${esc(l)}</td>${c.series.map(s => `<td style="${sTdEnd}">${s.data[i] == null ? 'n/a' : s.data[i] + c.unit}</td>`).join('')}</tr>`).join('');
+  const rows = c.labels.map((l, i) => `<tr><td style="${sTd}">${esc([].concat(l).join(', '))}</td>${c.series.map(s => `<td style="${sTdEnd}">${s.data[i] == null ? 'n/a' : s.data[i] + c.unit}</td>`).join('')}</tr>`).join('');
   return `<table style="${sTableBase}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 const qxLinks = ls => ls.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(' &middot; ');
@@ -1680,7 +1726,6 @@ function qxTiles(ts, hd) {
 }
 function qxBody(i) {
   const q = QX[i], b = q.build(), w = q.worked ? QX_W3 : null;
-  const asked = Object.keys(q.asked).map(k => `<span><b>${esc(k)}</b></span>`).join('');
   const li = (sq, t, d) => `<li class="qx-li">${sq}<span><span class="qx-lt">${esc(t)}</span>${d ? `<span class="qx-ld">${esc(d)}</span>` : ''}</span></li>`;
   const idx = q.index.map(x => li(qxSq(x.k, 14), x.t, x.d)).join('');
   const sup = w ? w.cards.map(d => `<li class="qx-dc"><div class="qx-dch">${qxSq('s', 14)}<b>${esc(d.n)}</b><span class="qx-tag">${esc(d.tag)}</span></div><p>${esc(d.m)}</p>${d.w ? `<p class="qx-wo"><b>Note:</b> ${esc(d.w)}</p>` : ''}<div class="qx-lk">${qxLinks(d.links)}</div></li>`).join('')
@@ -1701,7 +1746,7 @@ function qxBody(i) {
       <div class="qx-answer">${qxChartBox(b.D, 'qx-canvas6')}${qxRead(b.noteD)}</div>
 `;
   } else {
-    step3 = b.chart2 ? `<div class="qx-sub"><span class="qx-subn">a</span>${esc(b.subA)}</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div><div class="qx-sub"><span class="qx-subn">b</span>${esc(b.subB)}</div><div class="qx-answer">${qxChartBox(b.chart2, 'qx-canvas2')}${qxRead(b.note2)}</div>${b.chart3 ? `<div class="qx-sub"><span class="qx-subn">c</span>${esc(b.subC)}</div><div class="qx-answer">${qxChartBox(b.chart3, 'qx-canvas8')}${qxRead(b.note3)}</div>` : ''}${qxTiles(b.tiles, b.tilesHd)}${b.parity ? qxBarrier(b) : ''}${b.lmap ? `<div class="qx-sub"><span class="qx-subn">${b.parity ? 'd' : 'c'}</span>Where consumer AI activity uses regional languages, if the Index reports language by district</div><div class="qx-answer">${qxLangMap(b.lmap)}${qxRead(b.lmap.note)}</div>` : ''}`
+    step3 = b.chart2 ? `<div class="qx-sub"><span class="qx-subn">a</span>${esc(b.subA)}</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div><div class="qx-sub"><span class="qx-subn">b</span>${esc(b.subB)}</div><div class="qx-answer">${b.chart2.rows ? qxLangBars(b.chart2) : qxChartBox(b.chart2, 'qx-canvas2')}${qxRead(b.note2)}${b.html2 || ''}</div>${b.chart3 ? `<div class="qx-sub"><span class="qx-subn">c</span>${esc(b.subC)}</div><div class="qx-answer">${qxChartBox(b.chart3, 'qx-canvas8')}${qxRead(b.note3)}</div>` : ''}${b.parity ? '' : qxTiles(b.tiles, b.tilesHd)}${b.lmap ? `<div class="qx-sub"><span class="qx-subn">c</span>Where consumer AI activity uses regional languages, if the Index reports language by district</div><div class="qx-answer">${qxLangMap(b.lmap)}${qxRead(b.lmap.note)}</div>` : ''}${b.parity ? qxBarrier(b) : ''}`
       : b.sub ? `<div class="qx-tg" role="group" aria-label="Question 1 views"><button type="button" class="qx-tgb" data-qx-tab="0" aria-pressed="${qxTab === 0}">Population to AI use</button><button type="button" class="qx-tgb" data-qx-tab="1" aria-pressed="${qxTab === 1}">Connection speeds (Ookla)</button></div>` + (qxTab === 1
         ? `<div class="qx-sub"><span class="qx-subn">a</span>Download speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.dl, 'qx-canvas9')}</div><div class="qx-sub"><span class="qx-subn">b</span>Upload speed: how ${CX} compares</div><div class="qx-answer">${qxChartBox(b.speed.ul, 'qx-canvas10')}</div>`
         : `<div class="qx-sub"><span class="qx-subn">a</span>Where the gap is: from population to AI use</div><div class="qx-answer">${qxChartBox(b.chart, 'qx-canvas')}${qxRead(b.note)}</div>${qxTiles(b.tiles)}${qxSubnat(b.sub)}`)
@@ -1713,11 +1758,10 @@ function qxBody(i) {
   return `
   <article class="qx-card">
     <div class="qx-qhead">
-      <div class="qx-kick"><span>Question ${i + 1} of ${QX.length}</span>${qxFitChip(q.fit)}</div>
+      <div class="qx-kick"><span>Question ${i + 1} of ${QX.length}</span></div>
     </div>
     <section class="qx-step"><div class="qx-sh"><span class="qx-num">1</span><h3>Questions identified by stakeholders</h3></div>
-      <h2 class="qx-h2">${esc(b.title)}</h2>
-      <div class="qx-asked"><span class="qx-askl">Asked by</span>${asked}</div></section>
+      <h2 class="qx-h2">${esc(b.title)}</h2></section>
     <section class="qx-step"><div class="qx-sh"><span class="qx-num">2</span><h3>Investments and decisions these questions are useful for</h3></div>
       <h4 class="qx-context-h">Context and potential impact</h4><ul class="qx-bul">${(q.context || q.use || b.use).map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>
     <section class="qx-step"><div class="qx-sh"><span class="qx-num">3</span><h3>Data we can combine</h3></div>
@@ -1731,7 +1775,6 @@ function qxBody(i) {
       <div class="qx-outputhead"><h4>Illustrative output for ${esc(CX)}</h4><span class="qx-ill">Illustrative</span></div>${step3}</section>${src}
     <div class="qx-nav">
       <button type="button" class="qx-navbtn" data-qx-go="-1"><i class="loop loop-angle-left" aria-hidden="true"></i> Previous question</button>
-      <span class="qx-fitnote">${esc(QX_FIT[q.fit][0])}: ${esc(QX_FIT[q.fit][1])}</span>
       <button type="button" class="qx-navbtn" data-qx-go="1">Next question <i class="loop loop-angle-right" aria-hidden="true"></i></button>
     </div>
   </article>`;
@@ -1740,14 +1783,14 @@ function qxBody(i) {
 function qxRender(root) {
   const cols = QX_COLS.map(c => `<div class="qx-ch qx-hide-sm">${c[1]}</div>`).join('');
   const rows = QX.map((q, i) => {
-    const open = i === qxSel, who = Object.keys(q.asked).join(', ');
+    const open = i === qxSel;
     const cells = QX_COLS.map(c => {
       const v = q.g[c[0]];
       return `<div class="qx-cell qx-hide-sm">${v ? qxSq(v, 16) + '<span class="qx-sr">Used</span>' : '<span class="qx-dot" aria-hidden="true"></span><span class="qx-sr">Not used</span>'}</div>`;
     }).join('');
     return `<div class="qx-item" id="qx-item-${i}">
       <button type="button" class="qx-row" data-qx="${i}" aria-expanded="${open}" aria-controls="qx-body-${i}">
-        <div class="qx-rt"><span class="qx-rn">${i + 1}</span><span class="qx-rtx"><span class="qx-rtitle">${esc(q.build().title)}</span><span class="qx-rsub">Asked by ${esc(who)}</span><span class="qx-rsub">${qxFitChip(q.fit)}</span></span><span class="qx-chev" aria-hidden="true"></span></div>
+        <div class="qx-rt"><span class="qx-rn">${i + 1}</span><span class="qx-rtx"><span class="qx-rtitle">${esc(q.build().title)}</span></span><span class="qx-chev" aria-hidden="true"></span></div>
         ${cells}<div class="qx-cell qx-supp qx-hide-sm">${qxSq('s', 12)}<span>${esc(q.supp)}</span></div></button>
       ${open ? `<div class="qx-body" id="qx-body-${i}">${qxBody(i)}</div>` : ''}
     </div>`;
@@ -1760,7 +1803,7 @@ function qxRender(root) {
   if (qxSel < 0) return;
   const q = QX[qxSel], b = q.build();
   const mk = (id, cc) => { const cv = root.querySelector('#' + id); if (!cv) return; const narrow = cv.parentElement.clientWidth < 520; qxCharts.push(new Chart(cv, I18N.chart(cc.kind === 'line' ? qxLineCfg(cc, narrow) : cc.kind === 'scatter' ? qxScatCfg(cc, narrow) : cc.kind === 'lollipop' ? qxLolliCfg(cc, narrow) : qxBarCfg(cc, narrow)))); };
-  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { if (qxTab === 1 && b.speed) { mk('qx-canvas9', b.speed.dl); mk('qx-canvas10', b.speed.ul); } else mk('qx-canvas', b.chart); if (b.sub && qxTab !== 1) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.parity) { mk('qx-canvas11', qxLangScat()); mk('qx-canvas12', b.parity.chart); root.querySelectorAll('.qx-heat').forEach(el => { const c = qxHeatCfg[el.id]; if (c) attachHeatTip(el, c.who, c.head); }); } if (b.chart3) mk('qx-canvas8', b.chart3); }
+  if (q.worked) { mk('qx-canvas', b.A); mk('qx-canvas2', b.B); mk('qx-canvas5', b.C); mk('qx-canvas6', b.D); } else { if (qxTab === 1 && b.speed) { mk('qx-canvas9', b.speed.dl); mk('qx-canvas10', b.speed.ul); } else mk('qx-canvas', b.chart); if (b.sub && qxTab !== 1) mk('qx-canvas3', b.sub.scat); if (b.chart2) mk('qx-canvas2', b.chart2); if (b.reg) mk('qx-canvas7', b.reg.chart); if (b.parity) { mk('qx-canvas11', qxLangScat()); root.querySelectorAll('.qx-heat').forEach(el => { const c = qxHeatCfg[el.id]; if (c) attachHeatTip(el, c.who, c.head); }); } if (b.chart3) mk('qx-canvas8', b.chart3); }
 }
 function qxOpen(root, i) {
   qxSel = i; qxRender(root);
@@ -1786,6 +1829,7 @@ function initQx(root) {
     const s = ev.target.closest('[data-qx-occsel]'); if (!s) return;
     qxOcc = +s.value; qxRender(root); const ns = root.querySelector('#qx-occsel'); if (ns) ns.focus();
   });
+  root.addEventListener('toggle', ev => { if (ev.target.id === 'qx-heatdet') qxHeatOpen = ev.target.open; }, true);
   qxRender(root);
 }
 
