@@ -17,14 +17,11 @@ I18N.add({
   "Regional median": "区域中位数",
   "World median": "全球中位数",
   /* ---- page chrome and framing ---- */
-  "The World Bank conducted a global expert survey of 164 development practitioners and led focus groups and interviews with more than 70 experts from international organizations, including the African Development Bank, Inter-American Development Bank, UNICEF, OECD, and others. Based on these inputs, the Bank has compiled 222 test questions for the Index to answer related to AI policy and investment prioritization. The eight illustrative examples below use a fictional country to combine Index outputs with supplemental datasets.":
-    "世界银行对164名发展领域从业者开展了全球专家调查，并与来自非洲开发银行、美洲开发银行、联合国儿童基金会、经合组织等国际组织的70多位专家举行了焦点小组讨论和访谈。基于这些意见，世界银行整理出222个测试问题，供指数回答与AI政策和投资优先事项相关的问题。以下八个示例使用一个虚构国家，说明如何将指数输出与补充数据集结合。",
   "Back to the Global AI Adoption Index": "返回全球人工智能采用指数",
   "The example country: Country X": "示例国家：X国",
   "Every answer below describes this one country. All Index and supplemental values are invented. The only comparisons are with regional and OECD aggregates.": "以下每个回答都针对这一个国家。所有指数和补充数据的数值均为虚构。唯一的对比对象是区域和经合组织的汇总值。",
   "How each question is answered": "每个问题如何回答",
   "Questions identified by stakeholders": "利益相关方提出的问题",
-  "The stakeholder question and groups that raised it appear first.": "首先列出利益相关方的问题及提出该问题的群体。",
   "Investments and decisions these questions are useful for": "这些问题可为哪些投资和决策提供参考",
   "Policy context and potential impact.": "政策背景和潜在影响。",
   "Data we can combine": "可结合的数据",
@@ -52,7 +49,6 @@ I18N.add({
   "The Index shows the pattern; supplemental data is needed to explain it or act on it.": "指数显示规律；要解释这一规律或据此采取行动，还需要补充数据。",
   "Previous question": "上一个问题",
   "Next question": "下一个问题",
-  "Asked by": "提问方",
   "Digital": "数字",
   "Labor": "劳动",
   "Context and potential impact": "背景和潜在影响",
@@ -163,7 +159,6 @@ I18N.addPatterns([
   [/^Lollipop chart of median (download|upload) speed in Mbps for mobile and fixed connections: (.+)\.$/, function (k, list) {
     var seg = list.split('; ').map(function (x) { var m = /^(Mobile|Fixed) (.+) (\d+) Mbps$/.exec(x); return m ? (m[1] === 'Mobile' ? '移动网络' : '固定网络') + ' ' + I18N.t(m[2]) + ' ' + m[3] + ' Mbps' : x; }).join('；');
     return '棒棒糖图：移动和固定网络的' + (k === 'download' ? '下载' : '上传') + '速度中位数（Mbps）：' + seg + '。'; }],
-  [/^Asked by (.+)$/, function (g) { return '提问方：' + g.split(', ').map(function (x) { return I18N.t(x); }).join('、'); }],
   [/^Question (\d+) of (\d+)$/, "第$1个问题，共$2个"],
   [/^District (\d+)$/, "第$1区"],
   [/^(District \d+|Capital District): (\d+) Mbps; (\d+) AI users per 100 working-age people$/, "$1：$2 Mbps；每100名劳动年龄人口中有$3名AI用户"],

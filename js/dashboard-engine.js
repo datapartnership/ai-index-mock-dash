@@ -1179,7 +1179,7 @@ const QX_LM = { s: [48, 35, 22, null, 52, 30, 14, 18, 61, 44, 26, 12, 5, 10, 38,
 const QX_BIV = [['#e4e6e9', '#b3b8bf', '#7d848e'], ['#b5cbe6', '#8ba4c4', '#5f7898'], ['#6b9bd6', '#3e6fae', '#163d70']];
 
 const QX = [
-  // 1 ---------------------------------------------------------------
+  // 1 ------------------------------------------------------------------
   {
     g: { cons: 'c' }, supp: 'Connectivity',
     ask: ['Is AI use low because few people are online, or because people who are online do not use it?', 'For people who are not online, is the gap network coverage, or getting people who are covered online?', 'Among people who are covered, is the barrier the cost of data, devices or electricity?', 'If district-level Index data become available: in which districts are both connection quality and AI use low?'],
@@ -1221,7 +1221,7 @@ const QX = [
       };
     }
   },
-  // 2 ---------------------------------------------------------------
+  // 2 ------------------------------------------------------------------
   {
     g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Teaching workforce',
     ask: ['How has teaching’s share of work-related consumer AI activity changed, and how does it compare with the regional and OECD aggregates?', 'Within teaching, which activities does AI support, and at what proficiency are teaching requests overall?', 'Where Country X took part in TALIS 2024, what share of teachers report using AI?'],
@@ -1252,7 +1252,7 @@ const QX = [
       };
     }
   },
-  // 3 ---------------------------------------------------------------
+  // 3 ------------------------------------------------------------------
   {
     g: { use: 'c', act: 'c', occ: 'c', prof: 'c' }, supp: 'Labour and skills', worked: true,
     ask: ['In which occupations is AI moving into work fastest?', 'Within those occupations, which work activities does AI support, and at what proficiency are the occupation’s requests?', 'In the job market, which skills are employers requesting less, which more, and which are new?', 'Which fields are people getting certified in, AI and otherwise, and how is that shifting?'],
@@ -1292,7 +1292,7 @@ const QX = [
       };
     }
   },
-  // 4 ---------------------------------------------------------------
+  // 4 ------------------------------------------------------------------
   {
     g: { cons: 'c', api: 'a', ind: 'b', mod: 'a' }, supp: 'Developers and firm surveys',
     ask: ['In which industries is AI being built into products and workflows through the API, and how does that compare with consumer AI activity at work in the same industries?', 'Do API users build on open-source or proprietary models, and from which regions?', 'How large is the developer base, and what do firm surveys say about firms’ own AI use?'],
@@ -1317,7 +1317,7 @@ const QX = [
       };
     }
   },
-  // 6 ---------------------------------------------------------------
+  // 5 ------------------------------------------------------------------
   {
     g: { cons: 'c', ind: 'c', lang: 'c' }, supp: 'Language data',
     ask: ['In which languages do people use AI, and how does that differ by industry and district?', 'Is language a barrier: is AI use lower in countries with less training data, once internet access and income are accounted for?', 'Inside a country, is each language used in proportion to the number of people who speak it?'],
@@ -1357,7 +1357,7 @@ const QX = [
       };
     }
   },
-  // 7 ---------------------------------------------------------------
+  // 6 ------------------------------------------------------------------
   {
     g: { use: 'c', act: 'c' }, supp: 'Labour and firm surveys',
     ask: ['How much work-related consumer AI activity goes to running a business: marketing, customers, planning, finance, pricing and paperwork?', 'Which of these activities are growing fastest?', 'What do labour and firm surveys say about how many people work for themselves, and how many firms of each size use AI?'],
@@ -1380,7 +1380,7 @@ const QX = [
       };
     }
   },
-  // 8 ---------------------------------------------------------------
+  // 7 ------------------------------------------------------------------
   {
     g: { cons: 'c', api: 'a', use: 'c', act: 'c', ind: 'b' }, supp: 'Digital government',
     ask: ['How much API use is classified to public administration, and is it growing?', 'What is work-related consumer AI activity in public administration about?', 'How much do people use AI to deal with forms, permits and public information?'],
@@ -1412,7 +1412,7 @@ const QX = [
       };
     }
   },
-  // 9 ---------------------------------------------------------------
+  // 8 ------------------------------------------------------------------
   {
     g: { use: 'c', occ: 'c' }, supp: 'Exposure and employment',
     ask: ['Which occupations in Country X are most exposed to generative AI?', 'Is AI activity at work concentrated in the most exposed occupations, or are some exposed occupations barely using it?', 'How many workers are in the occupations the ILO rates most exposed?'],
@@ -1439,7 +1439,7 @@ const QX = [
       };
     }
   },
-  // 9 ---------------------------------------------------------------
+  // 9 ------------------------------------------------------------------
   {
     g: { api: 'a', ind: 'a', mod: 'a' }, supp: 'Developers and model hubs',
     ask: ['Where are open models used, and how does that compare with proprietary models: what share of API tokens goes to open models, and is it rising?', 'In which industries do open models carry more of API use than proprietary models?', 'How does the region of origin of open models differ from that of proprietary models?', 'How much open-model use falls outside the Index, such as models that people download and run themselves?'],
@@ -1468,7 +1468,7 @@ const QX = [
       };
     }
   },
-  // 10 --------------------------------------------------------------
+  // 10 -----------------------------------------------------------------
   {
     g: { lang: 'c' }, supp: 'Survey, language data and device sales',
     ask: ['To what extent do people interact with AI by text, by audio (voice), and through images or video?', 'How good is the audio training data for the languages people use in Country X, and how does it compare with how much each language is used?', 'How widely are augmented reality (AR) devices adopted, and how does Country X compare?'],
