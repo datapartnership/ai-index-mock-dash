@@ -1164,7 +1164,16 @@ const QX_URL = { ookla: 'https://registry.opendata.aws/speedtest-global-performa
 const QX_MIN = 'Sample size. Under the sampling standard (100 conversations per cell), countries outside the 12 high-usage countries can report about 42 activities each quarter, 53 with two quarters pooled and 69 with a year. Detailed cuts by occupation, industry or use type are smaller cells; country-level publication depends on sample size and may require pooling or suppression.';
 const QX_SELECT = 'Who uses AI: Index shares describe AI activity from people who use these tools, who are not a random sample. Supplemental figures describe the whole population or workforce, so gaps between them partly reflect who has access.';
 
-// Q1 part b: illustrative Admin 2 districts. r,c = hex grid position; s = median mobile download (Mbps, Ookla); a = AI use per 100 people (Index; null = hidden, too little activity); p = population (thousands)
+// Q1 part b: illustrative Admin 1 regions, in the order of data/country-x-admin1.js. s = median mobile download (Mbps, Ookla); a = AI use per 100 people (Index; null = hidden, too little activity); p = population (thousands)
+const QX_A1 = [
+  { n: '01', s: 7, a: null, p: 70 }, { n: '02', s: 8, a: null, p: 80 }, { n: '03', s: 8, a: 5, p: 390 }, { n: '04', s: 9, a: 5, p: 810 }, { n: '05', s: 7, a: 4, p: 680 },
+  { n: '06', s: 19, a: 9, p: 880 }, { n: '07', s: 22, a: 10, p: 330 }, { n: '08', s: 17, a: 8, p: 400 }, { n: '09', s: 9, a: 5, p: 330 }, { n: '10', s: 18, a: 5, p: 910 },
+  { n: '11', s: 14, a: 5, p: 310 }, { n: '12', s: 20, a: 8, p: 220 }, { n: '13', s: 6, a: null, p: 80 }, { n: '14', s: 12, a: 7, p: 160 }, { n: '15', s: 11, a: 7, p: 150 },
+  { n: '16', s: 15, a: 5, p: 1410 }, { n: '17', s: 21, a: 11, p: 370 }, { n: '18', s: 47, a: 24, p: 280 }, { n: '19', s: 28, a: 14, p: 710 }, { n: '20', s: 27, a: 12, p: 2050 },
+  { n: '21', s: 31, a: 13, p: 380 }, { n: '22', s: 24, a: 11, p: 280 }, { n: 'SP', s: 48, a: 21, p: 4440 }, { n: '23', s: 35, a: 18, p: 1610 }, { n: '24', s: 36, a: 17, p: 1140 },
+  { n: '25', s: 39, a: 18, p: 760 }, { n: '26', s: 33, a: 15, p: 1090 }
+].map(d => Object.assign(d, { id: d.n, n: d.n === 'SP' ? 'Capital Region' : 'Region ' + d.n }));
+// Language question: illustrative Admin 2 districts. r,c = hex grid position; s = median mobile download (Mbps, Ookla); a = AI use per 100 people (Index; null = hidden, too little activity); p = population (thousands)
 const QX_D1 = [
   { n: '01', r: 0, c: 2, s: 6, a: 4, p: 210 }, { n: '02', r: 0, c: 3, s: 9, a: 6, p: 180 }, { n: '03', r: 0, c: 4, s: 14, a: 7, p: 160 },
   { n: '04', r: 1, c: 1, s: 5, a: null, p: 90 }, { n: '05', r: 1, c: 2, s: 8, a: 5, p: 240 }, { n: '06', r: 1, c: 3, s: 18, a: 9, p: 300 }, { n: '07', r: 1, c: 4, s: 31, a: 14, p: 420 }, { n: '08', r: 1, c: 5, s: 22, a: 8, p: 260 },
@@ -1182,21 +1191,21 @@ const QX = [
   // 1 ------------------------------------------------------------------
   {
     g: { cons: 'c' }, supp: 'Connectivity',
-    ask: ['Is AI use low because few people are online, or because people who are online do not use it?', 'For people who are not online, is the gap network coverage, or getting people who are covered online?', 'Among people who are covered, is the barrier the cost of data, devices or electricity?', 'If district-level Index data become available: in which districts are both connection quality and AI use low?'],
+    ask: ['Is AI use low because few people are online, or because people who are online do not use it?', 'For people who are not online, is the gap network coverage, or getting people who are covered online?', 'Among people who are covered, is the barrier the cost of data, devices or electricity?', 'If region-level (Admin 1) Index data become available: in which regions are both connection quality and AI use low?'],
     scope: 'The Index measures use, not infrastructure. Here infrastructure means network coverage and quality, the cost of data, devices and electricity, each measured by a supplemental dataset.',
-    index: [{ k: 'c', t: 'Consumer AI use', d: 'share of the working-age population using AI monthly; also per internet user' }, { k: 'c', t: 'Consumer AI use by Admin 2 district', d: 'prospective; part b' }],
-    supps: [{ t: 'ITU', d: 'population covered by a 4G network; internet use among people of working age (from household surveys)' }, { t: 'ITU price baskets', d: '2 GB mobile data basket as % of monthly GNI per capita' }, { t: 'ITU household ICT data, World Bank WDI', d: 'mobile phone ownership, household computers; electricity access' }, { t: 'Ookla', d: 'download and upload speed and latency tiles, fixed and mobile, aggregated to Admin 2 (part b); country medians for the speed comparison' }, { t: 'WorldPop or census', d: 'working-age population by Admin 2, to weight Ookla tiles and as the denominator (part b)' }],
+    index: [{ k: 'c', t: 'Consumer AI use', d: 'share of the working-age population using AI monthly; also per internet user' }, { k: 'c', t: 'Consumer AI use by Admin 1 region', d: 'prospective; part b' }],
+    supps: [{ t: 'ITU', d: 'population covered by a 4G network; internet use among people of working age (from household surveys)' }, { t: 'ITU price baskets', d: '2 GB mobile data basket as % of monthly GNI per capita' }, { t: 'ITU household ICT data, World Bank WDI', d: 'mobile phone ownership, household computers; electricity access' }, { t: 'Ookla', d: 'download and upload speed and latency tiles, fixed and mobile, aggregated to Admin 1 (part b); country medians for the speed comparison' }, { t: 'WorldPop or census', d: 'working-age population by Admin 1, to weight Ookla tiles and as the denominator, and population location within each region (part b)' }],
     also: [['Ookla Open Data', QX_URL.ookla, 'download and upload speed and latency tiles of about 610 m, quarterly']],
-    limits: ['Why people who are online do not use AI. The funnel locates the gap; skills, language (Question 5) and relevance explain more of it.', 'Cause, in the district view. Districts with faster connections are usually richer and more urban too, so the view ranks districts for further study; it does not show that speed drives use.', 'Small districts. Admin 2 cells below the minimum amount of activity are hidden, so the smallest rural districts, where coverage matters most, may be blank.', 'Ookla speeds come only from people who run speed tests. Districts with few tests have unreliable figures, and no tests does not mean no network.', 'Timing. ITU coverage and internet-use figures are annual and lag; the Index is quarterly.'],
+    limits: ['Why people who are online do not use AI. The funnel locates the gap; skills, language (Question 5) and relevance explain more of it.', 'Cause, in the regional view. Regions with faster connections are usually richer and more urban too, so the view ranks regions for further study; it does not show that speed drives use.', 'Differences within regions. An Admin 1 average can hide large gaps between cities and villages; the population dots show where people live, not their speed or AI use.', 'Sparsely populated regions. Admin 1 cells below the minimum amount of activity are hidden, so some remote regions, where coverage matters most, may be blank.', 'Ookla speeds come only from people who run speed tests. Regions with few tests have unreliable figures, and no tests does not mean no network.', 'Timing. ITU coverage and internet-use figures are annual and lag; the Index is quarterly.'],
     context: ['Target digital infrastructure where access limits adoption, by combining usage data with connectivity, electricity and device data.', 'Use connectivity and access to inform decisions and investments.'],
     build() {
-      const D = QX_D1, tot = D.reduce((s, d) => s + d.p, 0), seen = D.filter(d => d.a != null);
+      const D = QX_A1, tot = D.reduce((s, d) => s + d.p, 0), seen = D.filter(d => d.a != null);
       const ai = Math.round(seen.reduce((s, d) => s + d.a * d.p, 0) / seen.reduce((s, d) => s + d.p, 0));
       const cov = 88, onl = 54, perNet = Math.round(100 * ai / onl), cg = 100 - cov, ug = cov - onl;
       const basket = 2.1, phone = 78, comp = 24, elec = 92;
       const cls = d => [d.s < 10 ? 0 : d.s <= 25 ? 1 : 2, d.a == null ? null : d.a < 6 ? 0 : d.a <= 10 ? 1 : 2];
       const infra = D.filter(d => d.a != null && cls(d)[0] === 0 && cls(d)[1] === 0), dem = D.filter(d => d.a != null && cls(d)[0] > 0 && cls(d)[1] === 0), hid = D.filter(d => d.a == null);
-      const pp = a => Math.round(100 * a.reduce((s, d) => s + d.p, 0) / tot), nm = a => { const ids = a.map(d => d.n.replace('District ', '')); return a.length === 1 ? a[0].n : 'Districts ' + ids.slice(0, -1).join(', ') + ' and ' + ids[ids.length - 1]; };
+      const pp = a => Math.round(100 * a.reduce((s, d) => s + d.p, 0) / tot), nm = a => { const ids = a.map(d => d.n.replace('Region ', '')); return a.length === 1 ? a[0].n : 'Regions ' + ids.slice(0, -1).join(', ') + ' and ' + ids[ids.length - 1]; };
       const funnel = { kind: 'bars', horizontal: true, labels: ['Working-age population', 'Covered by a 4G network', 'Uses the internet', 'Uses AI monthly'], unit: '%', max: 100,
         series: [{ name: 'Share of the working-age population (%)', color: ['supp', 'supp', 'supp', 'consumer'], data: [100, cov, onl, ai] }],
         legend: [{ name: 'Supplemental: ITU', color: 'supp' }, { name: 'Index: consumer AI activity diffusion', color: 'consumer' }],
@@ -1209,7 +1218,7 @@ const QX = [
           alt: 'Lollipop chart of median ' + name + ' speed in Mbps for mobile and fixed connections: ' + SP.map(r => r[0] + ' ' + (r[1] === 'Country' ? CX : r[1]) + ' ' + r[i] + ' Mbps').join('; ') + '.' }; };
       const speed = { dl: spk(2, 'download'), ul: spk(3, 'upload') };
       const head = ug > cg ? 'Most people who are offline live where there is a network' : 'The network itself is the largest gap';
-      const scat = { kind: 'scatter', title: `Connection speed and consumer AI use in ${CX}, by district`, sub: 'One dot per Admin 2 district; latest quarter', src: 'Ookla open data aggregated to Admin 2 districts; Index consumer AI activity diffusion by Admin 2 (prospective); WorldPop or census working-age population. Values are illustrative.', alt: `Scatter plot for ${CX}: median mobile download speed against consumer AI use per 100 people, one dot per district.`,
+      const scat = { kind: 'scatter', title: `Connection speed and consumer AI use in ${CX}, by region`, sub: 'One dot per Admin 1 region; latest quarter', src: 'Ookla open data aggregated to Admin 1 regions; Index consumer AI activity diffusion by Admin 1 (prospective); WorldPop or census working-age population. Values are illustrative.', alt: `Scatter plot for ${CX}: median mobile download speed against consumer AI use per 100 people, one dot per region.`,
         xl: 'Median mobile download speed (Mbps, Ookla)', yl: 'AI users per 100 working-age people (Index)', pts: seen.map(d => ({ x: d.s, y: d.a, n: d.n, c: QX_BIV[cls(d)[1]][cls(d)[0]] })) };
       return {
         title: `How does infrastructure limit AI use in ${CX}?`,
@@ -1217,7 +1226,7 @@ const QX = [
         note: { head, text: [`${cg}% of people in ${CX} live outside 4G coverage, while ${ug}% are covered but not online. ${ug > cg ? 'Getting covered people online matters more than extending the network.' : 'Extending the network matters more than getting covered people online.'}`, `${ai}% of the population uses AI: ${perNet} in every 100 internet users. For people already online, skills, language and relevance are more likely limits than the network.`] },
         tiles: [{ v: basket + '%', l: `of monthly GNI per capita buys a 2 GB mobile data basket (target: 2% or less)`, s: 'ITU price baskets', k: 's' }, { v: phone + '%', l: 'of people own a mobile phone', s: 'ITU household ICT data', k: 's' }, { v: comp + '%', l: 'of households have a computer', s: 'ITU household ICT data', k: 's' }, { v: elec + '%', l: 'of the population has access to electricity', s: 'World Bank WDI', k: 's' }],
         sub: { map: D, cls, scat, tot,
-          note: { head: `${infra.length} districts have both slow connections and low AI use`, text: [`${nm(infra)} (${pp(infra)}% of the population) are below 10 Mbps and below 6 AI users per 100 people: candidates for network investment.`, `${nm(dem)} (${pp(dem)}% of the population) have adequate connections but low AI use, so the network is unlikely to be what holds them back.`, `${hid.length} districts (${nm(hid)}) are hidden because they have too little activity to report. Faster districts also tend to be richer and more urban, so treat this as a ranking for follow-up, not proof that speed drives use.`] } },
+          note: { head: `${infra.length} regions have both slow connections and low AI use`, text: [`${nm(infra)} (${pp(infra)}% of the population) are below 10 Mbps and below 6 AI users per 100 people: candidates for network investment.`, `${nm(dem)} (${pp(dem)}% of the population) have adequate connections but low AI use, so the network is unlikely to be what holds them back.`, `${hid.length} regions (${nm(hid)}) are hidden because they have too little activity to report. Faster regions also tend to be richer and more urban, so treat this as a ranking for follow-up, not proof that speed drives use.`] } },
       };
     }
   },
@@ -1585,22 +1594,23 @@ function qxScatCfg(c, narrow) {
       plugins: { legend: { display: false }, qxPtLab: { on: sized && !narrow }, tooltip: { filter: t => t.datasetIndex === 0, callbacks: { label: t => c.tip ? c.tip(t.raw) : ` ${t.raw.n}: ${t.raw.x} Mbps, ${t.raw.y} per 100 people` } } },
       scales: { x: { beginAtZero: c.xmin == null, min: c.xmin, max: c.xmax, title: { display: true, text: c.xl, font: { weight: '600' } } }, y: { beginAtZero: true, max: c.ymax, title: { display: true, text: c.yl, font: { weight: '600' } } } } } };
 }
-// hex map of illustrative districts, coloured by speed band x AI-use band
-function qxHexMap(sub) {
-  const R = 25, W = Math.sqrt(3) * R, pad = 4;
-  const pos = d => [pad + W / 2 + W * (d.c + (d.r % 2 ? 0.5 : 0)), pad + R + 1.5 * R * d.r];
-  const hex = (x, y) => [0, 1, 2, 3, 4, 5].map(k => { const t = Math.PI / 180 * (60 * k - 30); return (x + R * Math.cos(t)).toFixed(1) + ',' + (y + R * Math.sin(t)).toFixed(1); }).join(' ');
-  const vw = pad * 2 + W * 6.5, vh = pad * 2 + R * 2 + 1.5 * R * 5;
-  const cells = sub.map.map(d => { const [x, y] = pos(d), k = sub.cls(d), fill = k[1] == null ? '#fff' : QX_BIV[k[1]][k[0]], dark = k[1] === 2 || (k[1] === 1 && k[0] === 2);
-    const lab = d.n === 'Capital District' ? 'Cap.' : d.n.replace('District ', '');
-    return `<g><title>${esc(d.n)}: ${d.s} Mbps; ${d.a == null ? 'AI use hidden (too little activity)' : d.a + ' AI users per 100 working-age people'}</title><polygon points="${hex(x, y)}" fill="${fill}" stroke="${k[1] == null ? T.gray400 : '#fff'}" stroke-width="${k[1] == null ? 1.25 : 2}" ${k[1] == null ? 'stroke-dasharray="3 2"' : ''}/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${dark ? '#fff' : INK}">${lab}</text></g>`; }).join('');
-  const svg = `<svg viewBox="0 0 ${vw.toFixed(0)} ${vh.toFixed(0)}" style="width:100%;max-width:340px;height:auto;display:block;" role="img" aria-label="Hex map of ${CX}: ${sub.map.length} districts coloured by connection speed band and AI use band.">${cells}</svg>`;
+// admin 1 map, coloured by speed band x AI-use band, with population dots
+function qxAdmMap(sub) {
+  const G = window.CX_ADM1, by = {}; sub.map.forEach(d => { by[d.id] = d; });
+  const units = G.units.map(u => { const d = by[u.id], k = sub.cls(d); return { u, d, k, dark: k[1] === 2 || (k[1] === 1 && k[0] === 2) }; });
+  const shapes = units.map(({ u, d, k }) => `<path d="${u.d}" fill="${k[1] == null ? '#fff' : QX_BIV[k[1]][k[0]]}" stroke="${k[1] == null ? T.gray400 : '#fff'}" stroke-width="${k[1] == null ? 1.25 : 1.75}" stroke-linejoin="round" ${k[1] == null ? 'stroke-dasharray="4 3"' : ''}><title>${esc(d.n)}: ${d.s} Mbps; ${d.a == null ? 'AI use hidden (too little activity)' : d.a + ' AI users per 100 working-age people'}</title></path>`).join('');
+  const pts = G.units.map(u => u.dots.reduce((t, v, i) => t + (i % 2 ? ' ' + v + 'h0' : 'M' + v), '')).join('');
+  const dots = `<g fill="none" stroke-linecap="round" style="pointer-events:none;"><path d="${pts}" stroke="rgba(0,0,0,0.55)" stroke-width="3.6"/><path d="${pts}" stroke="#ffb81c" stroke-width="2.4"/></g>`;
+  const leads = G.units.filter(u => u.ax != null).map(u => `M${u.ax} ${u.ay}L${u.x - 9} ${u.y}`).join('');
+  const labs = units.map(({ u, d }) => `<text x="${u.x}" y="${u.y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" style="pointer-events:none;">${d.id === 'SP' ? 'Cap.' : d.id}</text>`).join('');
+  const svg = `<svg viewBox="0 0 ${G.w} ${G.h}" style="width:100%;max-width:560px;height:auto;display:block;" role="img" aria-label="Map of ${CX}: ${sub.map.length} Admin 1 regions coloured by connection speed band and AI use band, with dots showing where people live.">${shapes}${dots}<path d="${leads}" fill="none" stroke="${INK}" stroke-width="0.9" style="pointer-events:none;"/>${labs}</svg>`;
   const sw = (bg, extra) => `<span style="display:inline-block;width:18px;height:18px;background:${bg};${extra || ''}"></span>`;
   const grid = [2, 1, 0].map(ai => `<div style="display:flex;gap:2px;">${[0, 1, 2].map(sp => sw(QX_BIV[ai][sp])).join('')}</div>`).join('');
-  const key = `<div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;font-size:0.8125rem;color:${T.gray600 || '#555'};margin-top:0.75rem;">
+  const dot = '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb81c;border:1px solid rgba(0,0,0,0.55);margin:0 0.6rem 0 0.3rem;"></span>';
+  const key = `<div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;font-size:0.8125rem;color:${T.gray600 || '#555'};">
     <div style="display:flex;gap:0.5rem;align-items:center;"><div style="writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;">More AI use &rarr;</div><div><div style="display:flex;flex-direction:column;gap:2px;">${grid}</div><div style="font-weight:600;margin-top:0.25rem;">Faster &rarr;</div></div></div>
-    <div style="line-height:1.5;">Speed: under 10, 10&ndash;25, over 25 Mbps<br>AI users: under 6, 6&ndash;10, over 10 per 100 working-age people<br>${sw('#fff', 'border:1.25px dashed ' + T.gray400 + ';vertical-align:middle;margin-right:0.35rem;')}Hidden: too little activity</div></div>`;
-  return svg + key;
+    <div style="line-height:1.5;flex:1 1 200px;">Speed: under 10, 10&ndash;25, over 25 Mbps<br>AI users: under 6, 6&ndash;10, over 10 per 100 working-age people<br>${sw('#fff', 'border:1.25px dashed ' + T.gray400 + ';vertical-align:middle;margin-right:0.35rem;')}Hidden: too little activity<br>${dot}One dot = ${G.dot.toLocaleString('en-US')} people</div></div>`;
+  return { svg, key };
 }
 function qxLangMap(m) {
   const R = 25, W = Math.sqrt(3) * R, pad = 4, BN = [10, 25, 40], BC = ['#eef2fa', RAMP[0], RAMP[2], NAVY];
@@ -1618,14 +1628,15 @@ function qxLangMap(m) {
     <svg viewBox="0 0 ${vw.toFixed(0)} ${vh.toFixed(0)}" style="width:100%;max-width:440px;height:auto;display:block;margin-top:0.75rem;" role="img" aria-label="Hex map of ${CX}: share of AI activity in regional languages by district.">${cells}</svg>${key}<p class="qx-csrc"><b>Source:</b> ${esc(m.src)}</p>${tbl}</div>`;
 }
 function qxSubnat(sub) {
+  const map = qxAdmMap(sub);
   const rows = sub.map.map(d => `<tr><td style="${sTd}">${esc(d.n)}</td><td style="${sTdEnd}">${d.s}</td><td style="${sTdEnd}">${d.a == null ? 'hidden' : d.a}</td><td style="${sTdEnd}">${d.p}</td></tr>`).join('');
-  const tbl = `<details class="qx-det"><summary>Show the values</summary><table style="${sTableBase}"><thead><tr><th style="${sTh}">District</th><th style="${sThEnd}">Median mobile download (Mbps)</th><th style="${sThEnd}">AI users per 100 working-age people</th><th style="${sThEnd}">Population (thousands)</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+  const tbl = `<details class="qx-det"><summary>Show the values</summary><table style="${sTableBase}"><thead><tr><th style="${sTh}">Region</th><th style="${sThEnd}">Median mobile download (Mbps)</th><th style="${sThEnd}">AI users per 100 working-age people</th><th style="${sThEnd}">Population (thousands)</th></tr></thead><tbody>${rows}</tbody></table></details>`;
   return `
-      <div class="qx-sub"><span class="qx-subn">b</span>Where inside ${CX}: a district view, if Admin 2 Index data become available</div>
-      <div class="qx-answer"><div class="qx-chartbox"><div class="qx-ct">Connection speed and AI use in ${CX}, by district</div><div class="qx-cs">Ookla speed tiles aggregated to Admin 2 districts, overlaid on Index AI use per 100 people. Latest quarter. Districts drawn as equal hexagons.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin-top:0.75rem;"><div style="flex:1 1 300px;min-width:0;">${qxHexMap(sub)}</div>
-        <div style="flex:1.3 1 300px;min-width:0;"><div class="qx-cv" style="height:320px;"><canvas id="qx-canvas3" role="img" aria-label="${esc(sub.scat.alt)}"></canvas></div></div></div><p class="qx-csrc"><b>Source:</b> ${esc(sub.scat.src)}</p>${tbl}</div>${qxRead(sub.note)}</div>
-      <div class="qx-join"><b>How the data line up.</b> <span><b>Ookla to districts:</b> tiles are assigned to Admin 2 boundaries and averaged, weighted by population from WorldPop or the census rather than by number of tests.</span> <span><b>Index to districts:</b> requires the Index to report consumer use by Admin 2, with the same minimum-activity rule, so small districts drop out.</span> <span><b>Denominator:</b> Admin 2 population from the census or WorldPop.</span></div>`;
+      <div class="qx-sub"><span class="qx-subn">b</span>Where inside ${CX}: a regional view, if Admin 1 Index data become available</div>
+      <div class="qx-answer"><div class="qx-chartbox"><div class="qx-ct">Connection speed and AI use in ${CX}, by region</div><div class="qx-cs">Ookla speed tiles aggregated to Admin 1 regions, overlaid on Index AI use per 100 people, latest quarter. Dots show where people live within each region.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:stretch;margin-top:0.75rem;"><div style="flex:1 1 380px;min-width:0;max-width:560px;">${map.svg}</div>
+        <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;"><div class="qx-cv" style="height:440px;"><canvas id="qx-canvas3" role="img" aria-label="${esc(sub.scat.alt)}"></canvas></div>${map.key}</div></div><p class="qx-csrc" style="margin-top:1.75rem;"><b>Source:</b> ${esc(sub.scat.src)} Map outlines are borrowed from Brazil’s states (IBGE) to illustrate the layout; ${CX} is not Brazil. Population dots are illustrative, clustered around Brazil’s city locations; real ones would come from WorldPop or census data.</p>${tbl}</div>${qxRead(sub.note)}</div>
+      <div class="qx-join"><b>How the data line up.</b> <span><b>Ookla to regions:</b> tiles are assigned to Admin 1 boundaries and averaged, weighted by population from WorldPop or the census rather than by number of tests.</span> <span><b>Index to regions:</b> requires the Index to report consumer use by Admin 1, with the same minimum-activity rule, so regions with little activity drop out.</span> <span><b>Denominator:</b> Admin 1 population from the census or WorldPop.</span></div>`;
 }
 // ---- Question 6, part c: is language a barrier? Illustrative country data, computed once.
 // Each country gets a text and an audio training-data ranking (1 = most data); consumer AI use and API tokens are built from the same
