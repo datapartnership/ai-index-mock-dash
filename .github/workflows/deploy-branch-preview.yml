@@ -6,14 +6,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-pages-${{ github.ref }}
+  group: pages-deploy
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
@@ -27,21 +29,25 @@ jobs:
         with:
           path: branch-src
 
-      - name: Publish main to site root
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./main-src
-          exclude_assets: '.git,.github'
-          keep_files: true
+      - name: Assemble site
+        run: |
+          mkdir -p site/qx-q3-infrastructure-revisions
+          cp -R main-src/. site/
+          cp -R branch-src/. site/qx-q3-infrastructure-revisions/
+          rm -rf site/.git site/.github site/qx-q3-infrastructure-revisions/.git site/qx-q3-infrastructure-revisions/.github
 
-      - name: Publish branch to subfolder
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./branch-src
-          destination_dir: qx-q3-infrastructure-revisions
-          exclude_assets: '.git,.github'
-          keep_files: true
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
