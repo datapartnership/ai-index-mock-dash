@@ -99,7 +99,7 @@ def RH(a,b):
     global h
     assert h.count(a)==1,a[:80]; h=h.replace(a,b)
 RH("Share of work-related conversations by O*NET work activity. Each general work activity (GWA) contains several intermediate work activities (IWAs).",
-   "Share of all sampled conversations (work, personal and education) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter.")
+   "Share of all sampled conversations (work, personal and learning) by O*NET work activity, this quarter. Each general work activity (GWA) contains intermediate work activities (IWAs); those shown can be reported for every country each quarter.")
 RH("The ten largest intermediate work activities (IWAs) across all work activities, share of work-related conversations (%).",
    "The ten largest intermediate work activities (IWAs) across all work activities, share of all sampled conversations (%). Shares of work-related conversations only are published half-yearly.")
 RH("Top 10 intermediate work activities by share of work-related conversations.","Top 10 intermediate work activities by share of all sampled conversations.")
