@@ -36,6 +36,13 @@ jobs:
           cp -R branch-src/. site/qx-q3-infrastructure-revisions/
           rm -rf site/.git site/.github site/qx-q3-infrastructure-revisions/.git site/qx-q3-infrastructure-revisions/.github
 
+      - name: Verify site layout
+        run: |
+          find site -maxdepth 2 -name '*.html' | sort
+          test -f site/questions.html
+          test -f site/qx-q3-infrastructure-revisions/questions.html
+          cmp main-src/js/dashboard-engine.js site/js/dashboard-engine.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
