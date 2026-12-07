@@ -1,0 +1,47 @@
+name: Deploy main and branch preview
+
+on:
+  push:
+    branches: [qx-q3-infrastructure-revisions]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          path: branch-src
+
+      - name: Publish main to site root
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./main-src
+          exclude_assets: '.git,.github'
+          keep_files: true
+
+      - name: Publish branch to subfolder
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./branch-src
+          destination_dir: qx-q3-infrastructure-revisions
+          exclude_assets: '.git,.github'
+          keep_files: true
